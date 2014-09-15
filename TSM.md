@@ -45,9 +45,9 @@ managed using the dsmcad init script:
 
     /etc/init.d/dsmcad {start|stop|restart|status}
 
-#### Manual Bakup
+#### Manual Backup
 
-Incremantal backup, backup changed files, file path/filesystem optional
+Incremental backup, backup changed files, file path/filesystem optional
 parameter:
 
     cd /opt/tivoli/tsm/client/ba/bin
