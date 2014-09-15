@@ -22,16 +22,16 @@ Required packages:
 
 Install 64-bit GSkit
 
-    rpm -U gskcrypt64-8.x.x.x.linux.x86_64.rpm \
-           gskssl64-8.x.x.x.linux.x86_64.rpm
+    rpm -Uvh gskcrypt64-8.x.x.x.linux.x86_64.rpm \
+             gskssl64-8.x.x.x.linux.x86_64.rpm
 
 Install 64-bit TSM API:
 
-    rpm -i TIVsm-API64.x86_64.rpm
+    rpm -Uvh TIVsm-API64.x86_64.rpm
 
 Install TSM backup-archive client components:
 
-    rpm -i TIVsm-BA.x86_64.rpm
+    rpm -Uvh TIVsm-BA.x86_64.rpm
 
 
 ## Backup
