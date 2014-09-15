@@ -11,9 +11,7 @@ _This page will (soon) cover the following topics:_
 * Recovering files
 
 
-## Linux x86_64
-
-### Install
+## Install TSM on Linux x86_64
 
 Required packages:
 
@@ -36,16 +34,16 @@ Install TSM backup-archive client components:
     rpm -i TIVsm-BA.x86_64.rpm
 
 
-### Backup
+## Backup
 
-#### Scheduled Backup
+### Scheduled Backup
 
 Scheduled backup requires the TSM client acceptor daemon service (dsmcad),
 managed using the dsmcad init script:
 
     /etc/init.d/dsmcad {start|stop|restart|status}
 
-#### Manual Backup
+### Manual Backup
 
 Incremental backup, backup changed files, file path/filesystem optional
 parameter:
@@ -60,7 +58,7 @@ Selective backup (always backup, including non-changed files):
     dsmc 
     tsm> selective </path/to/backup> [option]
 
-### Restore
+## Restore
 
 Restore a file examples (dsmc help restore):
 
