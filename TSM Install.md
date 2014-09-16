@@ -2,7 +2,7 @@
 
 ## Download
 
-- [IBM Tivoli Storage Manager (TSM) Client 7.1.1](https://www-01.ibm.com/support/docview.wss?uid=swg24038141)
+- [IBM Tivoli Storage Manager (TSM) Client version 7.1.1](https://www-01.ibm.com/support/docview.wss?uid=swg24038141)
 
 Patches:
 
