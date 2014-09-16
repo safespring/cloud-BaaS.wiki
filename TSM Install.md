@@ -1,5 +1,14 @@
 # Tivoli Storage Manager Installation
 
+## Download
+
+- [IBM Tivoli Storage Manager (TSM) Client 7.1.1](https://www-01.ibm.com/support/docview.wss?uid=swg24038141)
+
+Patches:
+
+- [IBM Tivoli Storage Manager (TSM) Client (patches)](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/)
+
+
 ## Linux x86_64
 
 Download RPMs from the [IBM website](https://www-01.ibm.com/support/docview.wss?uid=swg24038141).
