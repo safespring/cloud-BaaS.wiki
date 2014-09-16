@@ -47,11 +47,19 @@ Add line to dsm.sys (default: /opt/tivoli/tsm/client/ba/bin/dsm.sys). /dev is no
 Run tbmrcfg (see also the tbmrcfg man page):
 
     tbmrcfg -- help 
-  
 
-To save system configuration information for system using grub installed on /dev/sda:
+Either run tbmrcfg without parameters to save system configuration (default)
+
+    tbmrcfg
+
+...or save system configuration information for system using grub installed on /dev/sda:
 
     tbmrcfg -b grub -d /dev/sda
+
+Verify the file /TBMRCFG/disrec.ini
+
+    ls -l /TBMRCFG/disrec.ini
+    less /TBMRCFG/disrec.ini
 
 Run an incremental backup using IBM TSM backup-archive client
 
