@@ -2,7 +2,7 @@
 
 ## Linux x86_64
 
-Download RPMs from the [IBM website](http://www-01.ibm.com/support/docview.wss?uid=swg24038141).
+Download RPMs from the [IBM website](https://www-01.ibm.com/support/docview.wss?uid=swg24038141).
 
 Required packages:
 
