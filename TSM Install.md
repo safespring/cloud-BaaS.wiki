@@ -4,14 +4,13 @@
 
 - [IBM Tivoli Storage Manager (TSM) Client version 7.1.1](https://www-01.ibm.com/support/docview.wss?uid=swg24038141)
 
-Patches:
+IPnett recommends authenticated (TLS) download from:
 
+- [IBM Tivoli Storage Manager (TSM) Client (release)]
+(https://www3.software.ibm.com/storage/tivoli-storage-management/maintenance/client/v7r1/Linux/LinuxX86/BA/v711/)
 - [IBM Tivoli Storage Manager (TSM) Client (patches)](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/)
 
-
 ## Linux x86_64
-
-Download RPMs from the [IBM website](https://www-01.ibm.com/support/docview.wss?uid=swg24038141).
 
 Required packages:
 
