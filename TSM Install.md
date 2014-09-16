@@ -1,4 +1,4 @@
-# Tivoli Storage Manager Installation
+# TSM Installation
 
 ## Download
 
