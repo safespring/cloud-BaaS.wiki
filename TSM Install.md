@@ -1,10 +1,8 @@
 # Tivoli Storage Manager Installation
 
-## Download
-
-- [IBM Tivoli Storage Manager (TSM) Client TLS download (all versions)](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/)
-
 ## Linux x86_64
+
+Download RPMs from the [IBM website](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/v7r1/Linux/LinuxX86/BA/v710/).
 
 Required packages:
 
