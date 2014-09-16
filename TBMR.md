@@ -11,7 +11,7 @@ Required packages:
     mkdir -p /mnt/TBMR
     mount -o loop /path/to/tbmr-7.1.2.linux.x86_64.iso /mnt/TBMR
     cd /mnt/TBMR/linux/install/main
-    rpm tbmr-7.1-2.x86_64.rpm
+    rpm -i tbmr-7.1-2.x86_64.rpm
     cd /
     umount /mnt/TBMR
 
