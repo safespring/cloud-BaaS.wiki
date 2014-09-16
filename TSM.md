@@ -11,27 +11,9 @@ _This page will (soon) cover the following topics:_
 * Recovering files
 
 
-## Install TSM on Linux x86_64
+## Install TSM
 
-Required packages:
-
-- gskcrypt64-8.x.x.x.linux.x86_64.rpm
-- gskssl64-8.x.x.x.linux.x86_64.rpm
-- TIVsm-API64.x86_64.rpm
-- TIVsm-BA.x86_64.rpm
-
-Install 64-bit GSkit
-
-    rpm -Uvh gskcrypt64-8.x.x.x.linux.x86_64.rpm \
-             gskssl64-8.x.x.x.linux.x86_64.rpm
-
-Install 64-bit TSM API:
-
-    rpm -Uvh TIVsm-API64.x86_64.rpm
-
-Install TSM backup-archive client components:
-
-    rpm -Uvh TIVsm-BA.x86_64.rpm
+See [TSM Installation](TSM-Install).
 
 
 ## Backup
