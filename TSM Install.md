@@ -2,7 +2,7 @@
 
 ## Linux x86_64
 
-Download RPMs from the [IBM website](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/v7r1/Linux/LinuxX86/BA/v710/).
+Download RPMs from the [IBM website](http://www-01.ibm.com/support/docview.wss?uid=swg24038141).
 
 Required packages:
 
