@@ -71,7 +71,7 @@ version. Always run tbmrcfg and incremental backup after system changes.
 ## Restore
 
 1. Make a bootable USB or DVD with tbmr-7.1.2.linux.x86_64.iso
-2. Boot into the recovery environment using the ISO. X-Windows based linux recovery environment is recommended. Automatic recovery wizard is recommended.
+2. Boot into the recovery environment using the ISO. X11 based linux recovery environment is recommended. Automatic recovery wizard is recommended.
 3. Provide the following TSM server information:
      - Server address
      - Port
