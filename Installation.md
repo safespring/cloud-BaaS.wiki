@@ -10,7 +10,7 @@ IPnett recommends authenticated (TLS) download from:
 (https://www3.software.ibm.com/storage/tivoli-storage-management/maintenance/client/)
 - [IBM Tivoli Storage Manager (TSM) Client (patches)](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/)
 
-## Linux x86_64
+## RedHat Linux x86_64
 
 Required packages:
 
