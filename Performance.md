@@ -48,7 +48,7 @@ to the dsm.sys file, and the next run will use up a few more cores on
 your server, hopefully shortening the time it takes for the actual
 network transfer.
 
-This could be useful to make the initial finish faster, and later
+This could be useful to make the initial full-backup finish faster, and later
 incremental runs could run with a lower setting in order to leave more
 for the regular tasks of your server if it is acceptable to have
 longer run times in order to not peg all CPU cores while running.
