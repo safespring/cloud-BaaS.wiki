@@ -3,5 +3,5 @@
 * [FAQ](FAQ)
 * [TSM Introduction](Introduction)
 * [TSM Performance](Performance)
-* [Bare Machine Recovery for TSM](TBMR)
+* [TSM Bare Machine Recovery](TBMR)
 * [BaaS API](API)
