@@ -189,7 +189,7 @@ Fio will also have generated log files that on a system with gnuplot and some fo
  * IO Completion Latency
 
 **IO Bandwidth**
-![BW randread 4k](http://cloud.ipnett.se/static/png/system-randread-4k-hw.png)
+![BW randread 4k](http://cloud.ipnett.se/static/png/system-randread-4k-bw.png)
 
 **IOPS**
 ![IOPS randread 4k](http://cloud.ipnett.se/static/png/system-randread-4k-IOPS.png)
