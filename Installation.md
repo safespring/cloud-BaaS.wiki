@@ -2,13 +2,19 @@
 
 ## Download
 
-- [IBM Tivoli Storage Manager (TSM) Client version 7.1.1](https://www-01.ibm.com/support/docview.wss?uid=swg24038141)
+Download TSM client software from the following repos. IPnett mirrors the software for better download speeds:
+- IBM Tivoli Storage Manager (TSM) Client (release) - [\[IBM Software\]](https://www3.software.ibm.com/storage/tivoli-storage-management/maintenance/client/) - [\[IPnett mirror, Stockholm\]](https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/)
+- IBM Tivoli Storage Manager (TSM) Client (patches) - [\[IBM Software\]](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/) - [\[IPnett mirror, Stockholm\]](https://api.cloud.ipnett.se/dist/tsm/mirror/patches/storage/tivoli-storage-management/patches/client/)
 
-IPnett recommends authenticated (TLS) download from:
+## Windows 
+(Tested on Windows 2008 64-bit R2 SP1)
 
-- [IBM Tivoli Storage Manager (TSM) Client (release)]
-(https://www3.software.ibm.com/storage/tivoli-storage-management/maintenance/client/)
-- [IBM Tivoli Storage Manager (TSM) Client (patches)](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/)
+Required files:
+ - [TSM_CLIENT_7.1.1_WIN_ML.exe](https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Windows/x64/v711/TSM_CLIENT_7.1.1_WIN_ML.exe)
+ - [IPnett BaaS Root CA](https://api.cloud.ipnett.se/dist/pki/IPnett-Cloud-Root-CA.pem)
+ - [Install script](https://github.com/IPnett/cloud-BaaS/raw/master/windows/bac-install-windows.bat) (Right click and 'Save as...')
+ - Configuration from BaaS API:
+   1. If acquired 
 
 ## RedHat Linux x86_64
 
