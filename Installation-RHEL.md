@@ -1,4 +1,7 @@
-# RedHat Linux x86_64
+# RedHat Linux (64-bit)
+
+_This document describes how to manually install IBM TSM on RedHat Enterprise Linux (64-bit)._
+
 
 ## 1. Fetch TSM installation files from IPnett mirror:
 
