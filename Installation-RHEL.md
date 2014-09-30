@@ -1,0 +1,30 @@
+# RedHat Linux x86_64
+
+## 1. Fetch TSM installation files from IPnett mirror:
+
+    wget https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Linux/LinuxX86/BA/v711/7.1.1.0-TIV-TSMBAC-LinuxX86.tar
+
+## 2. Unpack installation files
+
+    tar xf 7.1.1.0-TIV-TSMBAC-LinuxX86.tar
+
+## 3. Install IBM GSKIT and TSM
+
+    rpm -Uvh gsk*.rpm
+    rpm -Uvh TIVsm-API64.x86_64.rpm
+    rpm -Uvh TIVsm-BA.x86_64.rpm
+
+## 4. Trust IPnett BaaS Certification Authority
+
+    wget https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Root-CA.sh
+    wget https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Root-CA.pem
+    sh IPnett-Cloud-Root-CA.sh
+
+## 5. Install TSM configuration files (fetch via BaaS API)
+
+- /opt/tivoli/tsm/client/ba/bin/dsm.opt
+- /opt/tivoli/tsm/client/ba/bin/dsm.sys
+
+## 6.. Initialize TSM
+
+    dsmc query session
