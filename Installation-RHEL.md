@@ -27,9 +27,11 @@ In this examples, files are fetch from the IPnett TSM mirror.
 
 ## 5. Install TSM configuration files (fetch via BaaS API)
 
-- /opt/tivoli/tsm/client/ba/bin/dsm.opt
 - /opt/tivoli/tsm/client/ba/bin/dsm.sys
+- /opt/tivoli/tsm/client/ba/bin/dsm.opt
 
-## 6.. Initialize TSM
+## 6. Initialize TSM
+
+When you start the TSM client for the first time, you will be prompted for your password. Nodename is configured in dsm.sys (see previous step).
 
     dsmc query session
