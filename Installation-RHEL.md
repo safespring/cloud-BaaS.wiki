@@ -35,7 +35,7 @@ Place the two files at this location:
 
 ## 6. Initialize TSM
 
-When you start the TSM client for the first time, you will be prompted for your password. Nodename is configured in dsm.sys (see previous step).
+When you start the TSM client for the first time, you will be prompted for your password. If you get asked for the nodename, accept the default which is configured in dsm.sys already (see previous step).
 
     dsmc query session
 
