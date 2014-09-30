@@ -12,5 +12,5 @@ Download TSM client software from the following repos. IPnett mirrors the softwa
 
 ## Manual Installation Instructions
 
-- [Windows](Installation Windows)
-- [Redhat Linux](Installation RHEL)
+- [Windows](Installation-Windows)
+- [Redhat Linux](Installation-RHEL)
