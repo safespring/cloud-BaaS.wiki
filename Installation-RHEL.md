@@ -3,7 +3,9 @@
 _This document describes how to manually install IBM TSM on RedHat Enterprise Linux (64-bit)._
 
 
-## 1. Fetch TSM installation files from IPnett mirror:
+## 1. Fetch TSM installation files:
+
+In this examples, files are fetch from the IPnett TSM mirror.
 
     wget https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Linux/LinuxX86/BA/v711/7.1.1.0-TIV-TSMBAC-LinuxX86.tar
 
