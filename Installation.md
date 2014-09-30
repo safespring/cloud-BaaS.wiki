@@ -10,7 +10,7 @@ Download TSM client software from the following repos. IPnett mirrors the softwa
  - [IBM Software](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/)
  - [IPnett mirror, Stockholm](https://api.cloud.ipnett.se/dist/tsm/mirror/patches/storage/tivoli-storage-management/patches/client/)
 
-### Quick Links to the latest versions
+### Quick links to the latest versions
 
 - [Redhat Enterprise Linux](https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Linux/LinuxX86/BA/v711/7.1.1.0-TIV-TSMBAC-LinuxX86.tar)
 - [Microsoft Windows 64-bit](https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Windows/x64/v711/7.1.1.0-TIV-TSMBAC-WinX64.exe)
