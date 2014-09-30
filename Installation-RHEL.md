@@ -9,11 +9,11 @@ _This document describes how to manually install IBM TSM on RedHat Enterprise Li
 
 ## 2. Unpack installation files
 
-    tar xf 7.1.1.0-TIV-TSMBAC-LinuxX86.tar
+    tar xf *-TIV-TSMBAC-LinuxX86.tar
 
 ## 3. Install IBM GSKIT and TSM
 
-    rpm -Uvh gsk*.rpm
+    rpm -Uvh gsk*.linux.x86_64.rpm
     rpm -Uvh TIVsm-API64.x86_64.rpm
     rpm -Uvh TIVsm-BA.x86_64.rpm
 
