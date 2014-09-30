@@ -35,3 +35,7 @@ In this examples, files are fetch from the IPnett TSM mirror.
 When you start the TSM client for the first time, you will be prompted for your password. Nodename is configured in dsm.sys (see previous step).
 
     dsmc query session
+
+## 7. Enable TSM autostart
+
+    chkconfig --add dsmcad
