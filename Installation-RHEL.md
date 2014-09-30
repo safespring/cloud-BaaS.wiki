@@ -19,7 +19,7 @@ In this examples, files are fetch from the IPnett TSM mirror.
     rpm -Uvh TIVsm-API64.x86_64.rpm
     rpm -Uvh TIVsm-BA.x86_64.rpm
 
-## 4. Trust IPnett BaaS Certification Authority
+## 4. Trust IPnett BaaS CA
 
     wget https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Root-CA.sh
     wget https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Root-CA.pem
