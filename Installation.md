@@ -10,6 +10,14 @@ Download TSM client software from the following repos. IPnett mirrors the softwa
  - [IBM Software](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/)
  - [IPnett mirror, Stockholm](https://api.cloud.ipnett.se/dist/tsm/mirror/patches/storage/tivoli-storage-management/patches/client/)
 
+### Quick Links to the latest versions
+
+- (Redhat Enterprise Linux)[https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Linux/LinuxX86/BA/v711/7.1.1.0-TIV-TSMBAC-LinuxX86.tar]
+- (Microsoft Windows 64-bit)[https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Windows/x64/v711/7.1.1.0-TIV-TSMBAC-WinX64.exe]
+- (Oracle Solaris SPARC)[https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Solaris/SPARC/v711/7.1.1.0-TIV-TSMBAC-SolarisSparc.tar.Z]
+- (Oracle Solaris x64)[https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Solaris/x86/v711/7.1.1.0-TIV-TSMBAC-SolarisX86.tar.Z]
+- (Apple OS X)[https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Mac/v711/7.1.1.0-TIV-TSMBAC-Mac.dmg]
+
 ## Manual Installation Instructions
 
 - [Windows](Installation-Windows)
