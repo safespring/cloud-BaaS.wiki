@@ -1,33 +1,12 @@
 # Introduction to TBMR
 
-Required packages:
+Fetch installation packages from [IPnett](https://api.cloud.ipnett.se/dist/tbmr/).
 
-- tbmr-7.1.2.linux.x86_64.iso
+## Install Redhat Linux
 
-## Install
+### 1. Install
 
-### 1a. RPM Install
-
-    mkdir -p /mnt/TBMR
-    mount -o loop /path/to/tbmr-7.1.2.linux.x86_64.iso /mnt/TBMR
-    cd /mnt/TBMR/linux/install/main
-    rpm -i tbmr-7.1-2.x86_64.rpm
-    cd /
-    umount /mnt/TBMR
-
-### 1b. TAR Install
-
-    mkdir -p /mnt/TBMR
-    mount -o loop /path/to/tbmr-7.1.2.linux.x86_64.iso /mnt/TBMR
-    cd /mnt/TBMR/linux/install/main
-    cp tbmr-7.1-2.linux.x86_64.tar.gz /tmp
-    cd /tmp
-    tar xvzf tbmr-7.1-2.linux.x86_64.tar.gz
-    cd tbmr
-    ./install
-    cd /
-    rm -fr /tmp/tbmr
-    umount /mnt/TBMR
+    rpm -Uvh tbmr-7.1-2.x86_64.rpm
 
 ### 2. Extract Serial
 
@@ -36,13 +15,7 @@ Required packages:
 
 _N.B. TBMR will be automatically licensed._
 
-
 ## Backup
-
-Add line to dsm.sys (default: /opt/tivoli/tsm/client/ba/bin/dsm.sys). /dev is not backed up by default, this will create a separate filespace which can be restored:
-
-    echo "virtualmountpoint /dev" >> /opt/tivoli/tsm/client/ba/bin/dsm.sys
-    
   
 Run tbmrcfg (see also the tbmrcfg man page):
 
