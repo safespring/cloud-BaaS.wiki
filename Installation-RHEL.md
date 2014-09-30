@@ -25,7 +25,9 @@ In this examples, files are fetch from the IPnett TSM mirror.
     wget https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Root-CA.pem
     sh IPnett-Cloud-Root-CA.sh
 
-## 5. Install TSM configuration files (fetch via BaaS API)
+## 5. Install TSM configuration files
+
+The TSM configuration files are unique to each node, and can be generated via the BaaS API.
 
 - /opt/tivoli/tsm/client/ba/bin/dsm.sys
 - /opt/tivoli/tsm/client/ba/bin/dsm.opt
