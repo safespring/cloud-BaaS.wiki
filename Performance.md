@@ -12,14 +12,14 @@
   * Files: 17.6 million
   * Directories: 1.7 million
   * Average file size: ~20 KiB
-* TCP/IP settings
+* Internet path client-to-server
   * Congested consumer gigabit Internet connection
-  * `TCPWINDOWSIZE 2048`
 * TSM `dsm.sys` settings:
   * Deduplication - On, client-side
   * Compression - On, client-side
   * `TXNBYTELIMIT 10G`
   * `RESOURCEUTILIZATION 10`
+  * `TCPWINDOWSIZE 2048`
 * Reference recursive opendir() on all directories and stat() of all files:
   * 1566 seconds total runtime, with cold directory caches, `echo 3 > /proc/sys/vm/drop_caches`.
   * Equivalent to 11606 objects per second.
