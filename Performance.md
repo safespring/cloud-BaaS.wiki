@@ -1,5 +1,111 @@
 # TSM Backup Client Performance
 
+## Baseline performance metrics
+
+### Small-file performance
+
+* Reference disk: 
+  * 1x 3TB 7200 RPM Barracuda SATA-drive
+* Test data:
+  * 194 GB Debian mirror package's source files, 
+  * Unpacked into ~330 GB of small files  ((FIXME -- had only unpacked .deb & .tar.gz, missed .udeb, .tar.xz, .tar.bz2 - rerunning 20141004))
+  * Files: 17.6 million
+  * Directories: 1.7 million
+  * Average file size: ~20 KiB
+* TCP/P settings
+  * Congested consumer gigabit Internet connection
+  * TCPWINDOWSIZE 2048
+* Reference recursive opendir() on all directories and stat() of all files:
+  * 1566 seconds total runtime, with cold directory caches (echo 3 > /proc/sys/vm/drop_caches)
+  * Equivalent to 11606 objects per second.
+
+### First full incremental backup
+
+* Deduplication - On, client-side
+* Compression - On, client-side
+
+Session report table below:
+
+    Total number of objects inspected:   18,174,904
+    Total number of objects backed up:   17,732,536
+    Total number of objects updated:              0
+    Total number of objects rebound:              0
+    Total number of objects deleted:              0
+    Total number of objects expired:              0
+    Total number of objects failed:             159
+    Total number of objects encrypted:            0
+    Total objects deduplicated:           8,643,185
+    Total number of objects grew:                 0
+    Total number of retries:                      0
+    Total number of bytes inspected:         291.93 GB
+    Total number of bytes processed:         211.67 GB
+    Total bytes before deduplication:        271.33 GB
+    Total bytes after deduplication:         206.53 GB
+    Total number of bytes transferred:       138.86 GB
+    Data transfer time:                    6,470.87 sec
+    Network data transfer rate:           22,501.98 KB/sec
+    Aggregate data transfer rate:          2,365.28 KB/sec
+    Objects compressed by:                       35%
+    Deduplication reduction:                  23.89%
+    Total data reduction ratio:               52.44%
+    Elapsed processing time:               17:06:00
+
+ * **295 objects inspected per second**
+ * **295 objects uploaded per second**
+   * 295 OPS => 1.06M objects per hour.
+
+The run leaves a 22 MB large local dedup database cache in `/opt/tivoli/tsm/client/ba/bin/TSMDEDUPDB_TSM1.CLOUD.IPNETT.SExxxxxxxxxxxx.DB`.
+This is equivalent to 2.65 B / deduplicated object.
+
+### Second incremental run
+
+* Deduplication - On, client-side
+* Compression - On, client-side
+
+The backup run starts with the `dsmc` process retrieving the server's object list.
+`dsmc`then uses 4.7GB memory, equivalent to roughly 300 B memory per object (~277B/O to be exact - IBM claims 300 -- close enough.).
+This retrieval takes ~3 minutes.
+
+Session report table below:
+
+    Total number of objects inspected:   18,174,927
+    Total number of objects backed up:            0
+    Total number of objects updated:              0
+    Total number of objects rebound:              0
+    Total number of objects deleted:              0
+    Total number of objects expired:              0
+    Total number of objects failed:             159
+    Total number of objects encrypted:            0
+    Total objects deduplicated:                   0
+    Total number of objects grew:                 0
+    Total number of retries:                      0
+    Total number of bytes inspected:         291.93 GB
+    Total number of bytes processed:              0  B
+    Total bytes before deduplication:             0  B
+    Total bytes after deduplication:              0  B
+    Total number of bytes transferred:            0  B
+    Data transfer time:                        0.00 sec
+    Network data transfer rate:                0.00 KB/sec
+    Aggregate data transfer rate:              0.00 KB/sec
+    Objects compressed by:                        0%
+    Deduplication reduction:                   0.00%
+    Total data reduction ratio:              100.00%
+    Elapsed processing time:               00:47:37
+
+* **6362 objects inspected per second**
+  * 22.9M objects inspected per hour.
+* **0 objects uploaded per second**  (Incremental forever)
+* 6362 OPS is roughly 50% of the native disk IO speed. That it is less is likely due to one of:
+  * A) _Disk-first_. 18 million list lookups against a ~18 million entries long in-memory server-list of the objects, upon disk traversal, or, 
+  * B) _Memory-first_. Less optimal disk traversal due to traversing the in-memory server list of objects, and looking them up on disk according to the order of the in-memory list.
+ 
+This on a single 7200 RPM SATA drive with no objects modified between the runs.
+
+
+
+
+## Performance Tuning
+
 Tuning the client options can help you use more of the local resources
 to speed up the backup transfers, at the cost of more CPU, Network and
 I/O.  More about this on [System performance tuning](System-performance-tuning).
