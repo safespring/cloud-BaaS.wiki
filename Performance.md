@@ -16,11 +16,13 @@
   * Congested consumer gigabit Internet connection
   * 15 ms RTT
 * TSM `dsm.sys` settings:
-  * Deduplication - On, client-side
-  * Compression - On, client-side
-  * `TXNBYTELIMIT 10G`
-  * `RESOURCEUTILIZATION 10`
-  * `TCPWINDOWSIZE 2048`
+  * From server, via API node parameters:
+    * Deduplication - On, client-side
+    * Compression - On, client-side
+  * Locally modified:
+    * `TXNBYTELIMIT 10G`
+    * `RESOURCEUTILIZATION 10`
+    * `TCPWINDOWSIZE 2048`
 * Reference recursive opendir() on all directories and stat() of all files:
   * 1566 seconds total runtime, with cold directory caches, `echo 3 > /proc/sys/vm/drop_caches`.
   * Equivalent to 11606 objects per second.
