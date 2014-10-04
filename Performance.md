@@ -1,8 +1,6 @@
 # TSM Backup Client Performance
 
-## Baseline performance metrics
-
-### Small-file performance
+## Small-file baseline performance metrics
 
 * Reference disk: 
   * 1x 3TB 7200 RPM Barracuda SATA-drive
