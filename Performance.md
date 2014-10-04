@@ -15,14 +15,16 @@
 * TCP/IP settings
   * Congested consumer gigabit Internet connection
   * `TCPWINDOWSIZE 2048`
+* TSM `dsm.sys` settings:
+  * Deduplication - On, client-side
+  * Compression - On, client-side
+  * `TXNBYTELIMIT 10G`
+  * `RESOURCEUTILIZATION 10`
 * Reference recursive opendir() on all directories and stat() of all files:
   * 1566 seconds total runtime, with cold directory caches, `echo 3 > /proc/sys/vm/drop_caches`.
   * Equivalent to 11606 objects per second.
 
 ### First full incremental backup
-
-* Deduplication - On, client-side
-* Compression - On, client-side
 
 Session report table below:
 
@@ -58,9 +60,6 @@ The run leaves a 22 MB large local dedup database cache in `/opt/tivoli/tsm/clie
 This is equivalent to 2.65 B / deduplicated object.
 
 ### Second incremental run
-
-* Deduplication - On, client-side
-* Compression - On, client-side
 
 The backup run starts with the `dsmc` process retrieving the server's object list.
 `dsmc`then uses 4.7GB memory, equivalent to roughly 300 B memory per object (~277B/O to be exact - IBM claims 300 -- close enough.).
