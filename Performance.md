@@ -14,6 +14,7 @@
   * Average file size: ~20 KiB
 * Internet path client-to-server
   * Congested consumer gigabit Internet connection
+  * 15 ms RTT
 * TSM `dsm.sys` settings:
   * Deduplication - On, client-side
   * Compression - On, client-side
