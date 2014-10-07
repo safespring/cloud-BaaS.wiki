@@ -6,10 +6,10 @@
   * 1x 3TB 7200 RPM Barracuda SATA-drive
 * Test data:
   * 194 GB Debian mirror package's source files, 
-  * Unpacked into ~330 GB of small files  ((FIXME -- had only unpacked .deb & .tar.gz, missed .udeb, .tar.xz, .tar.bz2 - rerunning 20141004))
-  * Files: 17.6 million
-  * Directories: 1.7 million
-  * Average file size: ~20 KiB
+  * Unpacked into ~497 GB of small files
+  * Files: 27 million
+  * Directories: 2.5 million
+  * Average file size: 19 KiB
 * Internet path client-to-server
   * Congested consumer gigabit Internet connection
   * 15 ms RTT
@@ -20,66 +20,66 @@
   * Locally modified:
     * `TXNBYTELIMIT 10G`
     * `RESOURCEUTILIZATION 10`
-    * `TCPWINDOWSIZE 2048`
-* Reference recursive opendir() on all directories and stat() of all files:
-  * 1566 seconds total runtime, with cold directory caches, `echo 3 > /proc/sys/vm/drop_caches`.
-  * Equivalent to 11606 objects per second.
+    * `TCPWINDOWSIZE 0`
+* Reference recursive opendir() on all directories and fstatat() of all files:
+  * 2710 seconds total runtime, with cold directory caches, from `echo 3 > /proc/sys/vm/drop_caches`.
+  * Equivalent to 10045 objects per second.
 
 ### First full incremental backup
 
 Session report table below:
 
-    Total number of objects inspected:   18,174,904
-    Total number of objects backed up:   17,732,536
+    Total number of objects inspected:   27,843,085
+    Total number of objects backed up:   27,838,989
     Total number of objects updated:              0
     Total number of objects rebound:              0
     Total number of objects deleted:              0
     Total number of objects expired:              0
-    Total number of objects failed:             159
+    Total number of objects failed:           4,999
     Total number of objects encrypted:            0
-    Total objects deduplicated:           8,643,185
+    Total objects deduplicated:          13,731,609
     Total number of objects grew:                 0
     Total number of retries:                      0
-    Total number of bytes inspected:         291.93 GB
-    Total number of bytes processed:         211.67 GB
-    Total bytes before deduplication:        271.33 GB
-    Total bytes after deduplication:         206.53 GB
-    Total number of bytes transferred:       138.86 GB
-    Data transfer time:                    6,470.87 sec
-    Network data transfer rate:           22,501.98 KB/sec
-    Aggregate data transfer rate:          2,365.28 KB/sec
-    Objects compressed by:                       35%
-    Deduplication reduction:                  23.89%
-    Total data reduction ratio:               52.44%
-    Elapsed processing time:               17:06:00
+    Total number of bytes inspected:         438.16 GB
+    Total number of bytes processed:         270.86 GB
+    Total bytes before deduplication:        419.78 GB
+    Total bytes after deduplication:         262.49 GB
+    Total number of bytes transferred:       171.40 GB
+    Data transfer time:                    6,982.41 sec
+    Network data transfer rate:           25,740.56 KB/sec
+    Aggregate data transfer rate:          2,001.94 KB/sec
+    Objects compressed by:                       37%
+    Deduplication reduction:                  37.47%
+    Total data reduction ratio:               60.89%
+    Elapsed processing time:               24:56:18
 
- * **295 objects inspected per second**
- * **295 objects uploaded per second**
-   * 295 OPS => 1.06M objects per hour.
+ * **310 objects inspected per second**
+ * **157 objects uploaded per second, post-dedup**
+   * 310 OPS => 1.11M objects per hour.
 
-The run leaves a 22 MB large local dedup database cache in `/opt/tivoli/tsm/client/ba/bin/TSMDEDUPDB_TSM1.CLOUD.IPNETT.SExxxxxxxxxxxx.DB`.
-This is equivalent to 2.65 B / deduplicated object.
+The run leaves a very small local dedup database cache in `/opt/tivoli/tsm/client/ba/bin/TSMDEDUPDB_TSM1.CLOUD.IPNETT.SE${NODENAME}.DB`.
+With a size of 263 KiB, it appears it will really be populated on the second run.
 
 ### Second incremental run
 
 The backup run starts with the `dsmc` process retrieving the server's object list.
-`dsmc`then uses 4.7GB memory, equivalent to roughly 300 B memory per object (~277B/O to be exact - IBM claims 300 -- close enough.).
-This retrieval takes ~3 minutes.
+The list retrieval phase is CPU-limited (constructing data sets, etc). `dsmc` saturates a CPU core while downloading and ends up at a resident memory usage at 7.1 GB. It is roughly equivalent to the 300 B memory per object IBM states (~274 B/O to be exact).
+This retrieval takes ~15 minutes and appears polynomial in time complexity vs. #objects, hinting at linked-lists or similar data structures being constructed within.
 
 Session report table below:
 
-    Total number of objects inspected:   18,174,927
+    Total number of objects inspected:   27,843,114
     Total number of objects backed up:            0
     Total number of objects updated:              0
     Total number of objects rebound:              0
     Total number of objects deleted:              0
     Total number of objects expired:              0
-    Total number of objects failed:             159
+    Total number of objects failed:             903
     Total number of objects encrypted:            0
     Total objects deduplicated:                   0
     Total number of objects grew:                 0
     Total number of retries:                      0
-    Total number of bytes inspected:         291.93 GB
+    Total number of bytes inspected:         438.16 GB
     Total number of bytes processed:              0  B
     Total bytes before deduplication:             0  B
     Total bytes after deduplication:              0  B
@@ -90,18 +90,22 @@ Session report table below:
     Objects compressed by:                        0%
     Deduplication reduction:                   0.00%
     Total data reduction ratio:              100.00%
-    Elapsed processing time:               00:47:37
+    Elapsed processing time:               01:20:36
 
-* **6362 objects inspected per second**
-  * 22.9M objects inspected per hour.
+* Overall performance:
+  * **5757 objects inspected per second**
+  * 20.7M objects inspected per hour.
+* Split performance (list construction / disk IO):
+  * 15 minutes to retrieve and construct object list in client process
+  * 01:05:36 spent on disk IO, stat()'ing files
+  * **7073 objects (files) stat()'ed per second**
+  * 25.5M objects stat()'ed per hour.
 * **0 objects uploaded per second**  (Incremental forever)
 * 6362 OPS is roughly 50% of the native disk IO speed. That it is less is likely due to one of:
-  * A) _Disk-first_. 18 million list lookups against a ~18 million entries long in-memory server-list of the objects, upon disk traversal, or, 
+  * A) _Disk-first_. 28 million list lookups against a ~28 million entries long in-memory server-list of the objects, upon disk traversal, or, 
   * B) _Memory-first_. Less optimal disk traversal due to traversing the in-memory server list of objects, and looking them up on disk according to the order of the in-memory list.
  
-This on a single 7200 RPM SATA drive with no objects modified between the runs.
-
-
+This on a single 7200 RPM SATA drive. Some 3k odd objects that had been missed the first run were catched a second run. The remaining missed objects are due to not having LC_LANG=C configured.
 
 
 ## Performance Tuning
