@@ -101,7 +101,7 @@ Session report table below:
   * **7073 objects (files) stat()'ed per second**
   * 25.5M objects stat()'ed per hour.
 * **0 objects uploaded per second**  (Incremental forever)
-* 6362 OPS is roughly 50% of the native disk IO speed. That it is less is likely due to one of:
+* 5757 OPS is roughly 60% of the native disk IO speed (7073 OPS roughly 70%). That it is less than 100% is likely due to one of:
   * A) _Disk-first_. 28 million list lookups against a ~28 million entries long in-memory server-list of the objects, upon disk traversal, or, 
   * B) _Memory-first_. Less optimal disk traversal due to traversing the in-memory server list of objects, and looking them up on disk according to the order of the in-memory list.
  
