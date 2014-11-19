@@ -27,7 +27,7 @@ Required files - (Right click and 'Save as...'):
 
 5. Retrieve client node configuration and password from the BaaS API, and unpack the `dsm.opt` file into `C:\Program Files\Tivoli\TSM\baclient\`. `perl ipnett-baas.pl get node <nodename> config`
 
-6. Set the client's password.  In `C:\Program Files\Tivoli\TSM\baclient`, enter `dsmc set <PASSWORD> <PASSWORD> <PASSWORD>`
+6. Set the client's password.  In `C:\Program Files\Tivoli\TSM\baclient`, enter `dsmc set password <PASSWORD> <PASSWORD> <PASSWORD>`
 
 7. E.g invoke client: `dsmc`.  Then to do full incremental on entire system: `i` for incremental.
 
