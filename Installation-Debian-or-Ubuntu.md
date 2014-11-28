@@ -1,6 +1,6 @@
-# RedHat Linux (64-bit)
+# Debian/Ubuntu Linux (64-bit)
 
-_This document describes how to manually install IBM TSM on RedHat Enterprise Linux (64-bit)._
+_This document describes how to manually install IBM TSM on Debian or Ubuntu Linux (64-bit)._
 
 
 ## 1. Fetch TSM installation files:
@@ -15,7 +15,7 @@ In this example, files are fetched from the IPnett TSM mirror.
 
 ## 3a. Convert IBM GSKIT and TSM
 
-    # as root
+    # as root, make sure you have alien and rpm installed from .debs first
     for rpm in gsk*.rpm TIVsm-API64*.rpm TIVsm-BA.x86_64.rpm ; do alien -c -d $rpm ; done
 
 ## 3b. Install IBM GSKIT and TSM
