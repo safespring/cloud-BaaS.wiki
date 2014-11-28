@@ -22,3 +22,4 @@ Download TSM client software from the following repos. IPnett mirrors the softwa
 
 - [Windows](Installation-Windows)
 - [Redhat Linux](Installation-RHEL)
+- [Debian/Ubuntu 64-bit](Installation-Debian-or-Ubuntu)
