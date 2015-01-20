@@ -23,6 +23,7 @@ In this example, files are fetched from the IPnett TSM mirror.
 
     wget https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Root-CA.sh
     wget https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Root-CA.pem
+    wget https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Legacy-CA.pem
     sh ./IPnett-Cloud-Root-CA.sh
 
 ## 5. Install TSM configuration files
