@@ -4,17 +4,24 @@ If you have a more complex setup such as
 * Many SQL server instances
 
 **Prerequisite 1**:   Windows PowerShell version 3 has to be installed prior to this installation. Modern Windows
+
 **Prerequisite 2**:   Installation and configuration of the file client, a.k.a. baclient has to be completed prior to this installation.  Among other things the file client installs/configures the SSL certificates and the TSM API.
 
 **Step 1**: Download the TDP for SQL media and unpack it in a local directory.  In this example C:\TSM-media is used.
+
 **Step 2**: Download the support files to the same directory. 
+
 **Step 3**: Install the TDP for SQL the following commands. 
+
 NOTE: There is a risk that the last command reboots the server.  The reboot is caused by the prerequisite packages from Microsoft.  A reboot can often be avoided by manually installing the prerequisite packages before installing the TDP for SQL.  The prerequisite packages can be found in …\TSMSQL_WIN\fcm\x64\mmc\4110\enu\ISSetupPrerequisites and …\TSMSQL_WIN\fcm\x64\sql\7110\enu\ISSetupPrerequisites  
 Replace x64 in the path with x86 if this is a 32-bit client
+
 C:\TSM-media\TSMSQL_WIN\fcm\x64\mmc\4110\enu\setup.exe
 	Use default answers on all questions 
+
 C:\TSM-media\TSMSQL_WIN\fcm\x64\sql\7110\enu\setup.exe 
 	Use default answers on all questions 
+
 **Step 4**:  copy the script files to the baclient directory.   Yes – they should go into the baclient dir! These are the files that the TSM server schedules when doing full or incremental backup.  
 copy db_full.bat "c:\program files\tivoli\tsm\baclient"
 copy db_incr.bat "c:\program files\tivoli\tsm\baclient"
