@@ -90,7 +90,7 @@ Manual backup and restores can be done using the GUI called **DP for SQL Managem
 
 The scripts db_full.bat and db_incr.bat can also be used to start attendant backups manually. 
 
-** More information **
+**More information**
 
 The complete manual can be found here http://www-01.ibm.com/support/knowledgecenter/SSGSG7_7.1.0/com.ibm.itsm.db.sql.doc/b_dp_sql_iuguide.pdf
 
