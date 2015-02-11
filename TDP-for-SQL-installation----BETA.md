@@ -37,7 +37,7 @@ The name and location of these files are important, since they are scheduled fro
 The SQL backup is always done using a separate TSM nodename.
 
 **Step 6**: Download the configuration file from the API.   Unzip the file and a dsm.opt will appear.
-Edit the dsm.opt and the the following two lines  (We will fix this in a later release)
+Edit the dsm.opt and the the following two lines  (In the next release this will be done by default - until then do it manually)
 
     SCHEDLOGNAME  "C:\Program Files\tivoli\tsm\TDPSql\dsmsched.log"
     ERRORLOGNAME  "C:\Program Files\tivoli\tsm\TDPSql\dsmerror.log"
