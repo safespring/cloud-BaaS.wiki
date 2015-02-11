@@ -8,9 +8,15 @@ then these intructions aren't enough.
 
 **Prerequisite 2**:   Installation and configuration of the file client, a.k.a. baclient has to be completed prior to this installation.  Among other things the file client installs/configures the SSL certificates and the TSM API.
 
-**Step 1**: Download the TDP for SQL media and unpack it in a local directory.  In this example C:\TSM-media is used.
+**Step 1**: Download the TDP for SQL media https://api.cloud.ipnett.se/dist/tsm/db/mssql/TSM_DB_7.1.1_DP_MS_SQL_ML.exe and save it in a local directory.  In this example C:\TSM-media is used. Execute the .exe file and it will unpack the files.
 
 **Step 2**: Download the support files to the same directory. 
+
+  https://api.cloud.ipnett.se/dist/tsm/db/mssql/db_full.bat
+
+  https://api.cloud.ipnett.se/dist/tsm/db/mssql/db_incr.bat
+
+  https://api.cloud.ipnett.se/dist/tsm/db/mssql/install_sched.bat
 
 **Step 3**: Install the TDP for SQL the following commands. 
 
@@ -55,6 +61,10 @@ _Note:  The configuration files for the file client goes into the baclient direc
     %3 WINDOWS ACCOUNT that should run the service.  Need access to SQL server
     %4 WINDOWS ACCOUNT PASSWORD
     %5 WINDOWS ACCOUNT DOMAIN – domain name or “.”
+
+Example
+
+    install_sched XXXYUUVJWDWG_DB PaSSvd Administrator qwerty "."
 
 In many cases the tsm scheduler has to be run as a local/domain user.  This is depending on the security settings in SQL.  Make sure to specify an account that can access SQL.
 
