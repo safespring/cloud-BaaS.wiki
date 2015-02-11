@@ -1,7 +1,7 @@
 **Disclaimer**:  This instruction is for a single standalone, non-clustered, SQL server with one SQL server instance.  There can be several databases within this single instance and all are backed up.  
 If you have a more complex setup such as
-•	Clustered SQL servers
-•	Many SQL server instances
+* Clustered SQL servers
+* Many SQL server instances
 
 **Prerequisite 1**:   Windows PowerShell version 3 has to be installed prior to this installation. Modern Windows
 **Prerequisite 2**:   Installation and configuration of the file client, a.k.a. baclient has to be completed prior to this installation.  Among other things the file client installs/configures the SSL certificates and the TSM API.
@@ -15,20 +15,20 @@ C:\TSM-media\TSMSQL_WIN\fcm\x64\mmc\4110\enu\setup.exe
 	Use default answers on all questions 
 C:\TSM-media\TSMSQL_WIN\fcm\x64\sql\7110\enu\setup.exe 
 	Use default answers on all questions 
-Step 4:  copy the script files to the baclient directory.   Yes – they should go into the baclient dir! These are the files that the TSM server schedules when doing full or incremental backup.  
+**Step 4**:  copy the script files to the baclient directory.   Yes – they should go into the baclient dir! These are the files that the TSM server schedules when doing full or incremental backup.  
 copy db_full.bat "c:\program files\tivoli\tsm\baclient"
 copy db_incr.bat "c:\program files\tivoli\tsm\baclient"
 The name and location of these files are important, since they are scheduled from the TSM server. The content of the files can be adapted to fit local needs.  For example the number of days to keep log files is set to 30 as default, but can be increased/reduced.
-Step 5:  Request a new tsm nodename from the API (or web portal).  Make sure to specify application=mssql when doing this.   This option can only be set during creation.  If you forget this option you have to delete the node and create a new.
+**Step 5**:  Request a new tsm nodename from the API (or web portal).  Make sure to specify application=mssql when doing this.   This option can only be set during creation.  If you forget this option you have to delete the node and create a new.
 The SQL backup are always done using a separate TSM nodename
-Step 6: Download the configuration file from the API.   Unzip the file and a dsm.opt will appear.
+**Step 6**: Download the configuration file from the API.   Unzip the file and a dsm.opt will appear.
 Edit the dsm.opt and the the following two lines  (We will fix this in a later release)
 SCHEDLOGNAME	"C:\Program Files\tivoli\tsm\TDPSql\dsmsched.log"
 ERRORLOGNAME	"C:\Program Files\tivoli\tsm\TDPSql\dsmerror.log"
 Save the file and copy it to C:\Program Files\tivoli\tsm\TDPSql\
 copy dsm.opt  "c:\program files\tivoli\tsm\TDPsql"
 Note:  The configuration files for the file client goes into the baclient directory and the configuration files for TDP SQL is in the TDPsql directory.  Now you may wonder why the db_full.bat and db_incr.bat went into the baclient dir.  This is because the bat files are executed by the baclient, but inside the bat-files the TDP SQL is called.
-Step 7: Install the services needed for the TDP SQL.  This is done using the script install_sql_sched.bat The parameters are
+**Step 7**: Install the services needed for the TDP SQL.  This is done using the script install_sql_sched.bat The parameters are
 	%1  NODENAME
 	%2 NODE PASSWORD  
 	%3 WINDOWS ACCOUNT that should run the service.  Need access to SQL server
