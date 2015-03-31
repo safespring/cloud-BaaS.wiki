@@ -18,13 +18,14 @@ Mode two requires a few more parameters in order to create the node. `TOKEN` is 
 
 Put the installer.exe in a directory where you have write permissions since it will write the dsm-<nodename>.zip file in the current directory.  
 
-`installer.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`
+`installer.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
 PLATFORM is read from the system and cannot be specified.  
 
 ###Download the correct installer for your environment.  
 At the moment there are two versions.  
 For Windows 7, 2008, please use this installer, LINK.  
 For Windows 8, 8.1 and 2012, please use this installer, LINK.  
+A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).
 
 #Manual installation
 
