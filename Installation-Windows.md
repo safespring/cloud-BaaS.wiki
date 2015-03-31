@@ -8,17 +8,21 @@ Any user with administrative permissions can then install the services on their 
 The second mode includes the process of creating a new node and therefore requires API credentials and more settings. It is recommended to use credentials with limited numbers nodes and not your fully administrative credentials. If credentials with unlimited permissions is used it is advised to delete all files in Windows `%TEMP%` directory after installation or failure to install since it may disclose secrets. The installer makes it best to remove them but in some scenarios they might be left behind.
 To see options and rules to run simply run `"installer.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.
 
+###Mode 1
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
 
+**Example:**  
 `installer.exe PASS=<password> -passive | -silent`
 
 The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
+###Mode 2
 Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that are read and `COST` is the node costcenter.  
 `DEDUP` and `COMP` is default enabled but can be disabled by setting them `"=0"`. `ENCR` can be set but not in combination with `DEDUP=1`.  
 
 Put the installer.exe in a directory where you have write permissions since it will write the dsm-<nodename>.zip file in the current directory.  
 
+**Example:**  
 `installer.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
 
 `PLATFORM` is read from the system and cannot be specified.  
