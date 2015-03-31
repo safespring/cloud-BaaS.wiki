@@ -1,6 +1,7 @@
 #Auto installation
 
-This installer installs the TSM BA Client and services and the TBMR client and licenses. **At this point this is only for new installations**. It detects 32-bit or 64-bit platforms and contains both versions.
+This installer installs the TSM BA Client and services and the TBMR client and licenses. **At this point this is only for new installations**. It detects 32-bit or 64-bit platforms and contains both versions. Administative priviledges are required for all installations.  
+
 It can be run in two modes. The first mode requires that the administrator of the service has created a node and checked out the config file, dsm-<nodename>.zip, and have the password this node.
 Any user with administrative permissions can then install the services on their computer using the installer, zip and password.
 
@@ -11,7 +12,7 @@ To run in mode one, put the installer and the `dsm-nodename.zip` in the same dir
 
 `installer.exe PASS=<password> -passive | -silent`
 
-The installer **MUST** be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
+The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
 Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that are read and `COST` is the node costcenter.  
 `DEDUP` and `COMP` is default enabled but can be disabled by setting them `"=0"`. `ENCR` can be set but not in combination with `DEDUP=1`.  
@@ -19,7 +20,8 @@ Mode two requires a few more parameters in order to create the node. `TOKEN` is 
 Put the installer.exe in a directory where you have write permissions since it will write the dsm-<nodename>.zip file in the current directory.  
 
 `installer.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
-PLATFORM is read from the system and cannot be specified.  
+
+`PLATFORM` is read from the system and cannot be specified.  
 
 ###Download the correct installer for your environment.  
 At the moment there are two versions.  
