@@ -14,7 +14,7 @@ To run in mode one, put the installer and the `dsm-nodename.zip` in the same dir
 **Example:**  
 `installer.exe PASS=<password> -passive | -silent`
 
-The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
+The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
 
 ###Mode 2
 In order to use the fully automated install you must generate your secret token based on your access keys. The command may vary depending on your platform.  
