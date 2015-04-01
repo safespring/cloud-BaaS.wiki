@@ -36,7 +36,7 @@ At the moment there are two versions.
 For Windows 7, 2008, please use this installer, [1.1](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.1.exe).  
 For Windows 8, 8.1 and 2012, please use this installer, [1.0](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.0.exe).  
 
-md5: 48da272db62721b33340ad392912f1db  ipnett-baas.1.0.exe
+md5: 48da272db62721b33340ad392912f1db  ipnett-baas.1.0.exe  
 md5: 6c1fb034e2b44da3ca97266c945c2952  ipnett-baas.1.1.exe    
 
 A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).
