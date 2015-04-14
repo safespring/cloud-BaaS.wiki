@@ -23,13 +23,14 @@ In order to use the fully automated install you must generate your secret token 
 
 `echo -n "$access_key_id:$secret_access_key" | openssl enc -base64 -e`  
 
-Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that are read and `COST` is the node costcenter.  
+Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that is read and `COST` is the node costcenter.  
 `DEDUP` and `COMP` is default enabled but can be disabled by setting them `"=0"`. `ENCR` can be set but not in combination with `DEDUP=1`.  
 
 Put the installer.exe in a directory where you have write permissions since it will write the dsm-<nodename>.zip file in the current directory.  
 
 **Example:**  
 `installer.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
+The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
 `PLATFORM` is read from the system and cannot be specified.  
 
