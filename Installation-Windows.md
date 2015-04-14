@@ -44,7 +44,7 @@ md5: 6c1fb034e2b44da3ca97266c945c2952  ipnett-baas.1.1.exe
 A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).
   
 ###Simple launch script
-This script will start a incremental backup and keep the window open until it's manually closed. This makes it possible to verify a successful backup. Feel free to modify to your own needs. [Download here](https://api.cloud.ipnett.se/dist/installer/RunBaaS.cmd).  
+This script will start a incremental backup and keep the window open until it's manually closed. This makes it possible to verify a successful backup. Feel free to modify to your own needs. (Right click and 'Save target as...') [Download here](https://api.cloud.ipnett.se/dist/installer/RunBaaS.cmd).    
 
 #Manual installation
 
