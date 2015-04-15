@@ -8,7 +8,9 @@ Any user with administrative permissions can then install the services on their 
 The second mode includes the process of creating a new node and therefore requires API credentials and more settings. It is recommended to use credentials with limited numbers nodes and not your fully administrative credentials. If credentials with unlimited permissions is used it is advised to delete all files in Windows `%TEMP%` directory after installation or failure to install since it may disclose secrets. The installer makes it best to remove them but in some scenarios they might be left behind.
 To see options and rules to run simply run `"installer.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
   
-![help](https://api.cloud.ipnett.se/dist/installer/help.png)
+![help](https://api.cloud.ipnett.se/dist/installer/help.png)  
+
+**This process may take up to 25 minutes to complete. Especially "TBMR Installation" may take quite a long time.**
 
 ###Mode 1
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
@@ -36,13 +38,23 @@ The installer MUST be run in either passive or silent mode. Passive shows the GU
 
 ###Download the correct installer for your environment.  
 At the moment there are two versions.  
-For Windows 7, 2008, please use this installer, [1.1](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.1.exe).  
+For Windows 7, 2008, please use this installer, [1.1.1](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.1.1.exe).  
 For Windows 8, 8.1 and 2012, please use this installer, [1.0](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.0.exe).  
 
 md5: 48da272db62721b33340ad392912f1db  ipnett-baas.1.0.exe  
-md5: 6c1fb034e2b44da3ca97266c945c2952  ipnett-baas.1.1.exe    
+md5: 0a88422690124e8dc47fd6c82f17a3e1  ipnett-baas.1.1.1.exe    
 
-A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).
+A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).  
+
+###Revision history
+* 1.0 Initial version for Windows 8, 8.1 and 2012.
+* 1.1 Initial version for Windows 7, 2008.
+* 1.1.1 Bugfix version for Windows 7, 2008.
+* * Handle cleanup when running RDP with per session temporary folders.  
+
+###Pitfalls
+* When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
+* If the installer for some reason fails to complete it may leave itself as an installed application. This leaves the backup client and TBMR as locked and not possible to upgrade or uninstall. Solution, run `installer.exe PASS=justanypassword -uninstall -passive`. This will remove the wrapper application and the applications are set free.
   
 ###Simple launch script
 This script will start a incremental backup and keep the window open until it's manually closed. This makes it possible to verify a successful backup. Feel free to modify to your own needs. (Right click and 'Save target as...') [Download here](https://api.cloud.ipnett.se/dist/installer/RunBaaS.cmd).    
