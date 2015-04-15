@@ -10,7 +10,7 @@ To see options and rules to run simply run `"installer.exe -help"`. All installe
   
 ![help](https://api.cloud.ipnett.se/dist/installer/help.png)  
 
-**This process may take up to 25 minutes to complete. Especially "TBMR Installation" may take quite a long time.**
+**The installation process may take up to 25 minutes to complete. Especially "TBMR Installation" may take quite a long time.**
 
 ###Mode 1
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
@@ -39,9 +39,9 @@ The installer MUST be run in either passive or silent mode. Passive shows the GU
 ###Download the correct installer for your environment.  
 At the moment there are two versions.  
 For Windows 7, 2008, please use this installer, [1.1.1](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.1.1.exe).  
-For Windows 8, 8.1 and 2012, please use this installer, [1.0](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.0.exe).  
+For Windows 8, 8.1 and 2012, please use this installer, [1.0.1](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.0.1.exe).  
 
-md5: 48da272db62721b33340ad392912f1db  ipnett-baas.1.0.exe  
+md5: 36ac774bd051bb858887edd277e6c137  ipnett-baas.1.0.1.exe  
 md5: 0a88422690124e8dc47fd6c82f17a3e1  ipnett-baas.1.1.1.exe    
 
 A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).  
@@ -50,7 +50,9 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
 * 1.0 Initial version for Windows 8, 8.1 and 2012.
 * 1.1 Initial version for Windows 7, 2008.
 * 1.1.1 Bugfix version for Windows 7, 2008.
-* * Handle cleanup when running RDP with per session temporary folders.  
+ *  Handle cleanup when running RDP with per session temporary folders.
+* 1.0.1 Bugfix version for Windows 8, 8.1 and 2012.
+ *  Handle cleanup when running RDP with per session temporary folders.  
 
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
