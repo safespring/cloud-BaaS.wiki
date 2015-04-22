@@ -12,11 +12,11 @@ To see options and rules to run simply run `"installer.exe -help"`. All installe
 
 **The installation process may take up to 25 minutes to complete. Especially "TBMR Installation" may take quite a long time.**  
 
-###Before you begin
-#Noteworthy
+#Before you begin
+###Noteworthy
 To successfully run this service there are a few prerequisites that needs to be installed. The minimum version is provided within the installer but in case of an upgrade is required this can trigger a reboot request from the vcredist. The required versions of Runtime/Redistributable are as follows,  
 * Microsoft Visual C++ 2010 10.0.40219
-* Microsoft Visual C++ 2012 11.0.51106
+* Microsoft Visual C++ 2012 11.0.51106  
 (It is work in progress to try to handle these reboots)
   
 ###Mode 1
