@@ -25,8 +25,8 @@ In order to use the fully automated install you must generate your secret token 
 
 Download openssl from here, http://slproweb.com/download/Win64OpenSSL-1_0_2a.exe
 and run `echo $access_key_id:$secret_access_key | C:\OpenSSL-Win64\bin\openssl enc -base64 -e`  
-or run this in PowerShell, 
-`$b = [System.Text.Encoding]::UTF8.GetBytes("$accesskey:$secretkey")  
+or run this in PowerShell,   
+`$b = [System.Text.Encoding]::UTF8.GetBytes("$accesskey:$secretkey")
 [System.Convert]::ToBase64String($b)`
 
 Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that is read and `COST` is the node costcenter.  
