@@ -11,6 +11,9 @@ To see options and rules to run simply run `"installer.exe -help"`. All installe
 ![help](https://api.cloud.ipnett.se/dist/installer/help.png)  
 
 **The installation process may take up to 25 minutes to complete. Especially "TBMR Installation" may take quite a long time.**  
+
+##Space reguirements  
+It is recommended to have at least **4 to 5 GB** of free space available for this service. Space is depening on TBMR driver collection and may vary between different hardware/platforms.
  
 ###Mode 1
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
@@ -42,9 +45,9 @@ The installer MUST be run in either passive or silent mode. Passive shows the GU
 `PLATFORM` is read from the system and cannot be specified.  
 
 ###Downloads  
-For all Windows flavors and versions please use this installer, [1.2](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.2.exe).  
+For all Windows flavors and versions please use this installer, [1.2.2](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.2.2.exe).  
    
-md5: 813f6fa2329cd99a49f7a37618b4abab  ipnett-baas.1.2.exe
+md5: 70e63a7c3f1e9b11b0f6ee4a81408399  ipnett-baas.1.2.2.exe
 
 A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).  
 
@@ -57,7 +60,10 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
  *  Handle cleanup when running RDP with per session temporary folders.
 * 1.2 Bugfix, really surpress reboot on vcredist update.
  * New TSM client, 7.2.1.0
- * Oneforall installer for all MS.  
+ * Oneforall installer for all MS.
+* 1.2.2 Bugfix, correctly exit if node creation or config checkout fails.
+ * Extended checking and logging for troubleshooting.  
+
 
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
