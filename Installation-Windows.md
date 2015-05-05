@@ -61,7 +61,7 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
 * 1.2 Bugfix, really surpress reboot on vcredist update.
  * New TSM client, 7.2.1.0
  * Oneforall installer for all MS.
-* 1.2.2 Bugfix, correctly exit if node creation or config checkout fails.
+* 1.2.2 Bugfix, correctly exit if node creation or config checkout fails when running mode 2.
  * Extended checking and logging for troubleshooting.  
 
 
