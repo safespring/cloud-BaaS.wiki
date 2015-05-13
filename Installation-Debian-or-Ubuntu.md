@@ -2,6 +2,13 @@
 
 _This document describes how to manually install IBM TSM on Debian or Ubuntu Linux (64-bit)._
 
+Since the latest release, 7.1.2, IBM ships .deb archives, so you can get them directly.
+For older deb/ubuntu machine the procedure below may still be useful.
+
+Deb archives available on our local mirror here:
+   https://api.cloud.ipnett.se/dist/tsm/mirror/maintenance/storage/tivoli-storage-management/maintenance/client/v7r1/Linux/LinuxX86_DEB/
+and at IBMs site:
+   https://www3.software.ibm.com/storage/tivoli-storage-management/maintenance/client/v7r1/Linux/LinuxX86_DEB/
 
 ## 1. Fetch TSM installation files:
 
