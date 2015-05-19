@@ -1,30 +1,26 @@
-(In swedish for now, will translate later on)
+(This assumes you have added whatever package is needed for linux compat and set the corresponding sysctl/rc.conf flags to make it work. We tried with some version of the Fedora 10 package from ports)
 
-Jag har provat på fbsd10 (för att den var senaste releasen just då) och fått det att funka med
-linux-TSM-klienten. Det “enda” riktigt trista är ju att man kör linux-emul i 32-bitsmode så det blir
-32-bits klient med de begränsningar som det medför. I övrigt så är det lite meck att fixa allt, men
-efter det så beter den sig som vilken 32-bits maskin som helst vad gäller TSM.
+We have tried with FreeBSD 10 (that was the latest stable release at the time), and made it work with the Linux TSM client. Since you are running the linux emulation in 32-bit mode only, the limitations from being a 32-bit application is carried over to the emulating operating system.
 
-Det som var utan tvekan viktigast var att dsmc hittar filen /etc/mtab, i mitt fall har den fbsd-devicenamn
-för root-filsystemet, men filen måste finnas och får inte vara 0 bytes stor. Om den saknas eller är tom så
-kommer “dsmc incremental” att påstå “jag fick inte den minnesallokeringen av OSet som jag bad om” och avsluta, medans "dsmc restore" kraschar. Den filen kommer fram under /compat/linux/proc/mtab om man har
-monterat linprocfs vilket är en specifik kernel-modul man får lägga in i sin /boot/loader.conf, där man antagligen har lagt in “linux” redan för compat-mode:t.
-Min ser ut som följer:
+The single most important part is that dsmc needs to be able to read the file /etc/mtab. In my case it had freebsd device names in it, but the file must exist and can not be 0 bytes in size. If it is missing or empty, then "dsmc incremental" will claim that the operating system denied it some memory allocation and exit, whereas "dsmc restore" will crash. That file appears under /compat/linux/proc/mtab after you have mounted a special linprocfs which is a specific kernel module you have to add to your /boot/loader.conf, where you presumably already had an entry for linux (to get the basic linux emulation going at all).
 
+Our configuration looked as follows:
 linux_load=“YES”
 linprocfs_load=“YES”
 
-I FreeBSD-filsystemets /etc finns en softlänk som heter mtab och pekar in i linux-emul-trädet, och den skapas enklast med:
+In the /etc directory of the FreeBSD system, I placed a link for the "mtab" that points into the emulation filespace, and it is created easiest as follows:
+
 ln -sf /compat/linux/proc/mtab /etc/mtab
-vilket man bara behöver göra en gång. Sen monterar man linprocfs i /etc/fstab med raden:
+which you only have to do once. Then you make sure linprocfs is mounted by editing your fstab and add this line:
 
 linprocfs /compat/linux/proc linprocfs rw 0 0
 
-i enlighet med mansidan för linprocfs.
+in accordance with the manpage for linprocfs. 
 
-Sist så lät jag packa upp tsm inuti /compat/linux/opt … för att jag hade en halv tanke om att saker som körs under linuxemuleringen kanske tittar under det filträdet först efter språkfiler osv, men eftersom det sitter i fingrarna på mig att kolla i /opt/tivoli … så gjorde jag /opt/tivoli till en softlink in till /compat/linux/opt/tivoli
+Lastly, I had tsm unpacked under /compat/linux/opt.. because I assumed that it would look under /compat/linux first for files, but I made a soft link from the freebsd filesystem /opt/tivoli into /compat/linux/opt/tivoli for my own sake.
 
-Jag kör f.n. TSM 6.2.5.4, med gscrypt32-8.0.14.43, allt som RPM:er från TSM och sen uppackade i linux-läget. Tror att jag ev. fick softlänka språkfiler för att språkdetekteringen blev knas, eller om det var nåt annat, men jag har två länkar i /compat/linux/opt/tivoli/tsm/client/ba/bin/dsmclientV3.cat och EN_US i samma folder softlänkade från ../../lang/ där filerna finns. Verkar som om dmsc letar i sitt eget dir om de inte finns där den tänkt sig, så eftersom filerna fanns på annan plats så bara gjorde jag länkar så den slutade klaga på språkfiler.
+We are currently running TSM 6.2.5.4 with gscrypt-8.0.14.43, where everything comes as RPMs from TSM unpacked from within the linux emulation mode. I think you need to link to a few language files depending on what language your FreeBSD is set at and what the emulation think you can support in terms of languages, so in our case we ended up linking /compat/linux/opt/tivoli/tsm/client/ba/bin/dsmclientV3.cat and EN_US from ../../lang/ where those two files could be found. Seems like dsmc looks in its own directory if it can't find them in whatever correct place should be, so that solved the language file issue.
 
-Det är nog allt jag behövde göra med FBSD för att köra TSM-32bits.
-Har man miljoner filer osv så blir man tvungen att köra låg RESOURCEUTILIZATION och MEMORYEFFICIENTBACKUPS=yes så den backar en katalog i taget och inte bygger kompletta fillistor innan den börjar sända över ny data. Som 32-bitsprogram så är den ju begränsad till minsta av (2-eller-3G-ram ELLER minneslimits-för-enskild-process) även om fbsd:n i sig kör i 64bits mode. 
+That's basically all you need to do with FreeBSD in order to run TSM in 32-bit linux emulation mode.
+If your FreeBSD system has millions of files, I guess you will have to turn down RESOURCEUTILIZATION and perhaps also go for MEMORYEFFICIENTBACKUP=yes so it will not try to build complete filelists before transmitting any data, since that will make it run out of memory space.
+As any 32-bit userspace application, it will be limited by the minimum of (2-or-3G ram OR the memory-limit for a single process) even if the operating system in itself is running in full 64bit mode.
