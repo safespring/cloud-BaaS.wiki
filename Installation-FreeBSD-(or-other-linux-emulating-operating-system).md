@@ -11,6 +11,7 @@ linprocfs_load=“YES”
 In the /etc directory of the FreeBSD system, I placed a link for the "mtab" that points into the emulation filespace, and it is created easiest as follows:
 
 ln -sf /compat/linux/proc/mtab /etc/mtab
+
 which you only have to do once. Then you make sure linprocfs is mounted by editing your fstab and add this line:
 
 linprocfs /compat/linux/proc linprocfs rw 0 0
