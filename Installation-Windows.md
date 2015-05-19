@@ -47,8 +47,8 @@ The installer MUST be run in either passive or silent mode. Passive shows the GU
 ###Downloads  
 For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.0.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.0.exe).  
    
-md5: 70e63a7c3f1e9b11b0f6ee4a81408399  ipnett-baas.1.2.2.exe
-md5: 9c1f745505cef07fd580cc1be301ec73  ipnett-baas.1.3.0.exe
+md5: 70e63a7c3f1e9b11b0f6ee4a81408399  ipnett-baas.1.2.2.exe  
+md5: 9c1f745505cef07fd580cc1be301ec73  ipnett-baas.1.3.0.exe  
 
 A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).  
 
