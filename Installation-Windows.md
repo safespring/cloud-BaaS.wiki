@@ -45,9 +45,10 @@ The installer MUST be run in either passive or silent mode. Passive shows the GU
 `PLATFORM` is read from the system and cannot be specified.  
 
 ###Downloads  
-For all Windows flavors and versions please use this installer, [1.2.2](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.2.2.exe).  
+For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.0.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.0.exe).  
    
 md5: 70e63a7c3f1e9b11b0f6ee4a81408399  ipnett-baas.1.2.2.exe
+md5: 9c1f745505cef07fd580cc1be301ec73  ipnett-baas.1.3.0.exe
 
 A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).  
 
@@ -62,8 +63,10 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
  * New TSM client, 7.2.1.0
  * Oneforall installer for all MS.
 * 1.2.2 Bugfix, correctly exit if node creation or config checkout fails when running mode 2.
- * Extended checking and logging for troubleshooting.  
-
+ * Extended checking and logging for troubleshooting.
+* 1.3.0 New TBMR version, 7.2.2.
+ * New TBMR trial license valid to 2015-11-01. 
+ * Internal: API call for new node in mode 2 changed to JSON format.   
 
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
