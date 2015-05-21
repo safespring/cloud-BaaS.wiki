@@ -4,10 +4,10 @@ We have tried with FreeBSD 10 (that was the latest stable release at the time), 
 
 The single most important part is that dsmc needs to be able to read the file /etc/mtab. In my case it had freebsd device names in it, but the file must exist and can not be 0 bytes in size. If it is missing or empty, then "dsmc incremental" will claim that the operating system denied it some memory allocation and exit, whereas "dsmc restore" will crash. That file appears under /compat/linux/proc/mtab after you have mounted a special linprocfs which is a specific kernel module you have to add to your /boot/loader.conf, where you presumably already had an entry for linux (to get the basic linux emulation going at all).
 
-Our configuration looked as follows:
+Our configuration looked as follows:  
 
-linux_load=“YES”
-linprocfs_load=“YES”
+linux_load=“YES”  
+linprocfs_load=“YES”  
 
 In the /etc directory of the FreeBSD system, I placed a link for the "mtab" that points into the emulation filespace, and it is created easiest as follows:
 
