@@ -17,4 +17,3 @@ In order to use method 2 you have to do some extra steps to configure the client
 * Now you can backup any VM within your cluster (not the vCenter or the machine that you are running the BA-client on).  In the GUI there is meny on the top  "Actions" - "Backup VM".  The command line way is "dsmc backup vm {VMNAME}"
 
 In order to use method 3 the setup is more complex. Please contact us for assistance. 
-
