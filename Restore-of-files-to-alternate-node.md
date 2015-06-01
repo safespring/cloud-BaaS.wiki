@@ -10,6 +10,8 @@ If you are doing restore testing, then method 1 is preferred. This method howeve
 
 **On the owner node**
 
+The owner node has to delegate access to it's backups, otherwise the restore node will not have permissions to access the data.
+
 To authorize another node to restore or retrieve your files using the GUI:
 
 1. Click Utilities → Node Access List from the main window.
