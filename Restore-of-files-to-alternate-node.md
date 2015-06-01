@@ -20,20 +20,18 @@ To authorize another node to restore or retrieve your files using the GUI:
 
 3. In the Add Access Rule window, select an item in the Permit Access field to specify the type of data that the other user can access.
 
-4. Type the node name of the user in the Grant Access to Node field. Type the node name of the host workstation of the user in the Grant Access to Node field.
+4. Type the NODENAME on the node that should get access in the "Grant Access to Node" field.
 
-5. Type the NODENAME on the node that should get access in the "Grant Access to Node" field.
+5. In the Filespace and Directory field, select the file space and the directory that the user can access. You can select one file space and one directory at a time. If you want to give the user access to another file space or directory, you must create another access rule.
 
-6. In the Filespace and Directory field, select the file space and the directory that the user can access. You can select one file space and one directory at a time. If you want to give the user access to another file space or directory, you must create another access rule.
-
-7. If you want to limit the user to specific files in the directory, type the name or pattern of the files on the server that the other user can access in the Filename field. You can make only one entry in the Filename field. It can either be a single file name or a pattern that matches one or more files. You can use a
+6. If you want to limit the user to specific files in the directory, type the name or pattern of the files on the server that the other user can access in the Filename field. You can make only one entry in the Filename field. It can either be a single file name or a pattern that matches one or more files. You can use a
 wildcard character as part of the pattern. Your entry must match files that have been stored on the server.
 
-8. If you want to give access to all files that match the file name specification within the selected directory including its subdirectories, click Include subdirectories.
+7. If you want to give access to all files that match the file name specification within the selected directory including its subdirectories, click Include subdirectories.
 
-9. Click OK to save the access rule and close the Add Access Rule window.
+8. Click OK to save the access rule and close the Add Access Rule window.
 
-10. The access rule that you created is displayed in the list box in the Node Access List window. When you have finished working with the Node Access List window, click OK. If you do not want to save your changes, click Cancel or close the window.
+9. The access rule that you created is displayed in the list box in the Node Access List window. When you have finished working with the Node Access List window, click OK. If you do not want to save your changes, click Cancel or close the window.
 
 If you prefer the command line client, then use the set access command to authorize another node to restore or retrieve your files. You can also use the query access command to see your current list, and delete access to delete nodes from the list. Example
 
