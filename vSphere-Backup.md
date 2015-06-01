@@ -31,7 +31,7 @@ What are the plus/minus of the different methods:
 * The backup can be offloaded to a physical host outside of the vSphere cluster. This saves CPU and I/O in vSpehere.
 
  
-In order to use method 2 you have to do some extra steps to configure the client.
+**Extra steps needed to use method 2**
 
 *  The machine that runs the BA-client should **not** be the server that is to be backed up. Install the BA-client on another server.  This server can be a virtual machine, or a physical server.  The recomendation is to use a virtual machine.
 * The server that runs the BA-client has to be able to communicate with both the ESX-server(s) and the vCenter machine.  It doesn't have to talk to the server (VM) that is backed up.
