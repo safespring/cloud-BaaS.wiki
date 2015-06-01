@@ -8,7 +8,7 @@ If you are doing restore testing, then method 1 is preferred. This method howeve
 
 **Steps to use method 1**
 
-**Owner node**
+**On the owner node**
 
 To authorize another node to restore or retrieve your files using the GUI:
 
@@ -37,7 +37,7 @@ If you prefer the command line client, then use the set access command to author
 
     set access backup \\file\e$\* RESTORE_NODE
 
-**Restore node**
+**On the restore node**
 
 Start the GUI and under the meny "Utilities" select "Access Another Node" and enter the node name.  Now you can do a restore as usual, but the client is reading the data from the owner nodes backup.
 
