@@ -4,8 +4,6 @@
 
 2. Use the owner nodes configuration.
 
-Both methods work, but method 2 has the disadvantace/risk that the restore node continues to use the owner nodes configuration after the restore is done.  If you have two nodes with the same configuration that runs backup, then there is 100% risk that the backup will be corrupt (the backup is mixed between 2 different servers).
-
 If you are doing restore testing, then method 1 is preferred. This method however requires that the owner node is still alive and able to delegate access to it's data.   
 
 **Steps to use method 1**
@@ -35,7 +33,9 @@ wildcard character as part of the pattern. Your entry must match files that have
 
 10. The access rule that you created is displayed in the list box in the Node Access List window. When you have finished working with the Node Access List window, click OK. If you do not want to save your changes, click Cancel or close the window.
 
-If you prefer the command line client, then use the set access command to authorize another node to restore or retrieve your files. You can also use the query access command to see your current list, and delete access to delete nodes from the list.
+If you prefer the command line client, then use the set access command to authorize another node to restore or retrieve your files. You can also use the query access command to see your current list, and delete access to delete nodes from the list. Example
+
+    set access backup \\file\e$\* RESTORE_NODE
 
 **Restore node**
 
@@ -56,10 +56,23 @@ Reset the password for owner node in order to get a known password.  This can be
 
 1. On the owner node make sure it knows it's new password. Start a new TSM session in order to enter the password (dsmc q session).   **Warning** do not forget this step - otherwise the backups will fail for owner node in the future.   Of course if owner node is dead, then you can skip this step.
 
-2. On restore node start the tsm GUI with the option "-optfile=dsm-restore.opt"  Example:
+2. On restore node start the tsm GUI with the option "-optfile=dsm-restore.opt"  Example
 
-       dsm -optfile=dsm-restore.opt
+    dsm -optfile=dsm-restore.opt
 
+**Warning** sometimes admins replace dsm.opt on the restore node with to owner nodes dsm.opt.  This is dangerous since if you forget to undo the change, then two nodes with the same configuration that runs backup under the same nodename.  This will corrupt the backups.
+
+**Linux/UNIX**
+
+Copy the content from the owner nodes dsm.sys and add append it to the restore nodes dsm.sys, but change the SERVERNAME line to  "SERVERNAME  RESTORE_OWNERNODE"
+
+Reset the password for owner node in order to get a known password.  This can be done from the portal/API.
+
+1. On the owner node make sure it knows it's new password. Start a new TSM session in order to enter the password (dsmc q session).   **Warning** do not forget this step - otherwise the backups will fail for owner node in the future.   Of course if owner node is dead, then you can skip this step.
+
+2. On restore node start the tsm GUI or command line with the option "-server=RESTORE_OWNERNODE"  Example
+
+    dsmc -server=RESTORE_OWNERNODE
 
 
 
