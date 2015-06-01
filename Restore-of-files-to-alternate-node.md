@@ -76,7 +76,7 @@ Reset the password for owner node in order to get a known password.  This can be
        dsm -optfile=dsm-restore.opt
 
 
-**Warning** sometimes admins replace dsm.opt on the restore node with to owner nodes dsm.opt.  This is dangerous since if you forget to undo the change, then two nodes with the same configuration that runs backup under the same nodename.  This will corrupt the backups.
+**Warning** sometimes admins replace dsm.opt on the restore node with to owner nodes dsm.opt.  This is dangerous since if you forget to undo the change, then two nodes with the same configuration will run backup under the same nodename.  This will corrupt the backups.
 
 **Linux/UNIX**
 
