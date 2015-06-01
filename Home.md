@@ -8,3 +8,4 @@
 * [BaaS API](API)
 * [TDP for SQL installation](TDP for SQL installation)
 * [vSphere Backup](vSphere-Backup)
+* [Restore of files to alternate node](Restore of files to alternate node)
