@@ -9,7 +9,7 @@ What are the plus/minus of the different methods:
 **Method 1 - in VM backup**
 * Easy to install - Same procedure as physical server
 * Easy to use - Same tools as physical server
-* Can restore entire server using TBMR - either to same VM or other server - even other physical server
+* Can restore entire server using TBMR - either to same VM or other server - even other physical server.  Since BaaS includes TMBR this is easy and rather fast  (10-20 minutes typical).
 * Easy to find and restore files and directories.  TSM keeps an index of all files backed up.
 * Takes more CPU and I/O than than the other methods
 
