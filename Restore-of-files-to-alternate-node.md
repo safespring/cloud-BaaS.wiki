@@ -1,0 +1,36 @@
+**Methods of restoring files to alternate node**
+
+1. Let the owner node delete access to it's backup to another node. The restore node then uses it's own configuration, but tells TSM to access the data from the owner node.
+
+2. Use the owner nodes configuration.
+
+Both methods work, but method 2 has the disadvantace/risk that the restore node continues to use the owner nodes configuration after the restore is done.  If you have two nodes with the same configuration that runs backup, then there is 100% risk that the backup will be corrupt (the backup is mixed between 2 different servers).
+
+If you are doing restore testing, then method 1 is preferred. This method however requires that the owner node is still alive and able to delegate access to it's data.   
+
+**Steps to use method 1**
+
+**Owner node**
+
+To authorize another node to restore or retrieve your files using the GUI:
+
+1. Click Utilities → Node Access List from the main window.
+
+2. In the Node Access List window, click the Add button.
+
+3. In the Add Access Rule window, select an item in the Permit Access field to specify the type of data that the other user can access.
+
+4. Type the node name of the user in the Grant Access to Node field. Type the node name of the host workstation of the user in the Grant Access to Node field.
+
+5. Type the NODENAME on the node that should get access in the "Grant Access to Node" field.
+
+6. In the Filespace and Directory field, select the file space and the directory that the user can access. You can select one file space and one directory at a time. If you want to give the user access to another file space or directory, you must create another access rule.
+
+7. If you want to limit the user to specific files in the directory, type the name or pattern of the files on the server that the other user can access in the Filename field. You can make only one entry in the Filename field. It can either be a single file name or a pattern that matches one or more files. You can use a
+wildcard character as part of the pattern. Your entry must match files that have been stored on the server.
+
+8. If you want to give access to all files that match the file name specification within the selected directory including its subdirectories, click Include subdirectories.
+
+9. Click OK to save the access rule and close the Add Access Rule window.
+
+10. The access rule that you created is displayed in the list box in the Node Access List window. When you have finished working with the Node Access List window, click OK. If you do not want to save your changes, click Cancel or close the window.
