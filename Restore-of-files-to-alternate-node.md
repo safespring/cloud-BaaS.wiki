@@ -54,8 +54,7 @@ If you prefer the command line client, then use the set access command to author
     ANS1302E No objects on server match query
 
 
-**On the res
-tore node**
+**On the restore node**
 
 Start the GUI and under the meny "Utilities" select "Access Another Node" and enter the node name.  Now you can do a restore as usual, but the client is reading the data from the owner nodes backup.
 
