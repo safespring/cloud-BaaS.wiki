@@ -59,8 +59,8 @@ Reset the password for owner node in order to get a known password.  This can be
 1. On the owner node make sure it knows it's new password. Start a new TSM session in order to enter the password (dsmc q session).   **Warning** do not forget this step - otherwise the backups will fail for owner node in the future.   Of course if owner node is dead, then you can skip this step.
 
 2. On the restore node start the tsm GUI with the option "-optfile=dsm-restore.opt"  Example
+       dsm -optfile=dsm-restore.opt
 
-    dsm -optfile=dsm-restore.opt
 
 **Warning** sometimes admins replace dsm.opt on the restore node with to owner nodes dsm.opt.  This is dangerous since if you forget to undo the change, then two nodes with the same configuration that runs backup under the same nodename.  This will corrupt the backups.
 
@@ -72,9 +72,10 @@ Reset the password for owner node in order to get a known password.  This can be
 
 1. On the owner node make sure it knows it's new password. Start a new TSM session in order to enter the password (dsmc q session).   **Warning** do not forget this step - otherwise the backups will fail for owner node in the future.   Of course if owner node is dead, then you can skip this step.
 
-2. On restore node start the tsm GUI or command line with the option "-server=RESTORE_OWNERNODE"  Example
+2. On restore node start the tsm GUI or command line with the option "-server=RESTORE_OWNERNODE". Example
 
-    dsmc -server=RESTORE_OWNERNODE
+        dsmc -server=RESTORE_OWNERNODE 
+
 
 
 
