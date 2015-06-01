@@ -37,3 +37,12 @@ wildcard character as part of the pattern. Your entry must match files that have
 
 If you prefer the command line client, then use the set access command to authorize another node to restore or retrieve your files. You can also use the query access command to see your current list, and delete access to delete nodes from the list.
 
+**Restore node**
+
+Start the GUI and under the meny "Utilities" select "Access Another Node" and enter the node name.  Now you can do a restore as usual, but the client is reading the data from the owner nodes backup.
+
+When doing a command line restore the option is "-fromnode=NODENAME". Example
+
+       dsmc restore -fromnode=XXXXXXXXXX \\cougar\d$\projx\* d:\projx\
+
+
