@@ -34,3 +34,6 @@ wildcard character as part of the pattern. Your entry must match files that have
 9. Click OK to save the access rule and close the Add Access Rule window.
 
 10. The access rule that you created is displayed in the list box in the Node Access List window. When you have finished working with the Node Access List window, click OK. If you do not want to save your changes, click Cancel or close the window.
+
+If you prefer the command line client, then use the set access command to authorize another node to restore or retrieve your files. You can also use the query access command to see your current list, and delete access to delete nodes from the list.
+
