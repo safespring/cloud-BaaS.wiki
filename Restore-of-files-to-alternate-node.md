@@ -33,16 +33,35 @@ wildcard character as part of the pattern. Your entry must match files that have
 
 If you prefer the command line client, then use the set access command to authorize another node to restore or retrieve your files. You can also use the query access command to see your current list, and delete access to delete nodes from the list. Example
 
-    set access backup \\file\e$\* RESTORE_NODE
+    prompt> dsmc set access backup \\landsort\e$\* GYMMIX
 
-**On the restore node**
+    prompt> dsmc query access
+    Type     Node        User        Path
+    ----     ----------------------------
+    Backup   FILE        *           \\landsort\e$\*
+    Backup   GYMMIX      *           \\landsort\e$\*
+
+    prompt> dsmc delete access
+    Index Type     Node        User        Path    
+    ----- ----     ----------------------------
+      1   Backup   FILE        *           \\landsort\e$\*
+      2   Backup   GYMMIX      *           \\landsort\e$\*
+
+    Enter Index of rule(s) to delete, or quit to cancel:
+    1,2
+
+    prompt> dsmc query access
+    ANS1302E No objects on server match query
+
+
+**On the res
+tore node**
 
 Start the GUI and under the meny "Utilities" select "Access Another Node" and enter the node name.  Now you can do a restore as usual, but the client is reading the data from the owner nodes backup.
 
 When doing a command line restore the option is "-fromnode=NODENAME". Example
 
        dsmc restore -fromnode=XXXXXXXXXX \\cougar\d$\projx\* d:\projx\
-
 
 **Steps to use method 2**
 
