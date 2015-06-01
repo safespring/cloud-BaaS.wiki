@@ -46,3 +46,20 @@ When doing a command line restore the option is "-fromnode=NODENAME". Example
        dsmc restore -fromnode=XXXXXXXXXX \\cougar\d$\projx\* d:\projx\
 
 
+**Steps to use method 2**
+
+**Windows**
+
+Copy dsm.opt from owner node to restore node, but change the name of the optfile to  another name. E.g. dsm-restore.opt   The config file can also be donwloaded from the portal or API if owner node is dead.
+
+Reset the password for owner node in order to get a known password.  This can be done from the portal/API.
+
+1. On the owner node make sure it knows it's new password. Start a new TSM session in order to enter the password (dsmc q session).   **Warning** do not forget this step - otherwise the backups will fail for owner node in the future.   Of course if owner node is dead, then you can skip this step.
+
+2. On restore node start the tsm GUI with the option "-optfile=dsm-restore.opt"  Example:
+
+       dsm -optfile=dsm-restore.opt
+
+
+
+
