@@ -1,6 +1,6 @@
 **Methods of restoring files to alternate node**
 
-1. Let the owner node delete access to it's backup to another node. The restore node then uses it's own configuration, but tells TSM to access the data from the owner node.
+1. Let the owner node deletage access to it's backup to another node. The restore node then uses it's own configuration, but tells TSM to access the data from the owner node.
 
 2. Use the owner nodes configuration.
 
