@@ -53,7 +53,7 @@ With root privileges:
 
 ## 5. Install TSM configuration files
 
-The TSM configuration files are unique to each node, and can be generated via the BaaS API.
+The TSM configuration files are unique to each node, and can be generated via the BaaS API or the portal.
 Place the two files at this location:
 
 - /opt/tivoli/tsm/client/ba/bin/dsm.sys
