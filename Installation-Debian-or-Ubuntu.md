@@ -67,4 +67,4 @@ When you start the TSM client for the first time, you will be prompted for your 
 
 ## 7. Enable TSM autostart
 
-    # TO BE DOCUMENTED
+    # Edit the IBM-supplied /etc/init.d/dsmcad to work on your system. It seems to not-support non-RH/Suse systems, but the basics is just "start or stop dsmcad", so it should be easily edited to work on any kind of Linux system.
