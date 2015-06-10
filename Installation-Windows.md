@@ -104,7 +104,7 @@ Required files - (Right click and 'Save as...'):
 
 4. Create a backup client node via the BaaS API, and save the node password for future reference. `perl ipnett-baas.pl create node <fqdn> <costcenter> <flags>`
 
-5. Retrieve client node configuration and password from the BaaS API, and unpack the `dsm.opt` file into `C:\Program Files\Tivoli\TSM\baclient\`. `perl ipnett-baas.pl get node <nodename> config`
+5. Retrieve client node configuration and password from the BaaS API or the web portal, and unpack the `dsm.opt` file into `C:\Program Files\Tivoli\TSM\baclient\`. `perl ipnett-baas.pl get node <nodename> config`
 
 6. Set the client's password.  In `C:\Program Files\Tivoli\TSM\baclient`, enter `dsmc set password <PASSWORD> <PASSWORD> <PASSWORD>`
 
