@@ -27,7 +27,7 @@ In this example, files are fetched from the IPnett TSM mirror.
 
 ## 5. Install TSM configuration files
 
-The TSM configuration files are unique to each node, and can be generated via the BaaS API.
+The TSM configuration files are unique to each node, and can be generated via the BaaS API or the web portal.
 Place the two files at this location:
 
 - /opt/tivoli/tsm/client/ba/bin/dsm.sys
