@@ -49,7 +49,7 @@ version. Always run tbmrcfg and incremental backup after system changes.
      - Server address
      - Port
      - Node name
-     - Password
+     - Password (You will probably have to rekey the node beforehand, since the client rotates passwords)
 4. Configure network
 5. Read configuration data from backup
      - Get configuration
