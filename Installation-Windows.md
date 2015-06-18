@@ -6,7 +6,7 @@ It can be run in two modes. The first mode requires that the administrator of th
 Any user with administrative permissions can then install the services on their computer using the installer, zip and password.
 
 The second mode includes the process of creating a new node and therefore requires API credentials and more settings. It is recommended to use credentials with limited numbers nodes and not your fully administrative credentials. If credentials with unlimited permissions is used it is advised to delete all files in Windows `%TEMP%` directory after installation or failure to install since it may disclose secrets. The installer makes it best to remove them but in some scenarios they might be left behind.
-To see options and rules to run simply run `"installer.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
+To see options and rules to run simply run `"ipnett-baas.1.3.0.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
   
 ![help](https://api.cloud.ipnett.se/dist/installer/help.png)  
 
@@ -19,7 +19,7 @@ It is recommended to have at least **4 to 5 GB** of free space available for thi
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
 
 **Example:**  
-`installer.exe PASS=<password> -passive | -silent`
+`ipnett-baas.1.3.0.exe PASS=<password> -passive | -silent`
 
 The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
 
@@ -36,10 +36,10 @@ or run this in PowerShell,
 Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that is read and `COST` is the node costcenter.  
 `DEDUP` and `COMP` is default enabled but can be disabled by setting them `"=0"`. `ENCR` can be set but not in combination with `DEDUP=1`.  
 
-Put the installer.exe in a directory where you have write permissions since it will write the dsm-<nodename>.zip file in the current directory.  
+Put the ipnett-baas.1.3.0.exe in a directory where you have write permissions since it will write the dsm-<nodename>.zip file in the current directory.  
 
 **Example:**  
-`installer.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
+`ipnett-baas.1.3.0.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
 The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
 `PLATFORM` is read from the system and cannot be specified.  
@@ -70,7 +70,7 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
 
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
-* If the installer for some reason fails to complete it may leave itself as an installed application. This leaves the backup client and TBMR as locked and not possible to upgrade or uninstall. Solution, run `installer.exe PASS=justanypassword -uninstall -passive`. This will remove the wrapper application and the applications are set free.
+* If the installer for some reason fails to complete it may leave itself as an installed application. This leaves the backup client and TBMR as locked and not possible to upgrade or uninstall. Solution, run `ipnett-baas.1.3.0.exe PASS=justanypassword -uninstall -passive`. This will remove the wrapper application and the applications are set free.
   
 ###Simple launch script
 This script will start a incremental backup and keep the window open until it's manually closed. This makes it possible to verify a successful backup. Feel free to modify to your own needs. (Right click and 'Save target as...') [Download here](https://api.cloud.ipnett.se/dist/installer/RunBaaS.cmd).    
