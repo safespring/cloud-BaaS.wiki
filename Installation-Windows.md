@@ -2,7 +2,7 @@
 
 This installer installs the TSM BA Client and services and the TBMR client and licenses. **At this point this is only for new installations**. It detects 32-bit or 64-bit platforms and contains both versions. Administative priviledges is required for all installations.  
 
-It can be run in two modes. The first mode requires that the administrator of the service has created a node and checked out the config file, dsm-<nodename>.zip, and have the password this node.
+It can be run in two modes. The first mode requires that the administrator of the service has created a node and checked out the config file, dsm-nodenamexyz.zip, and have the password this node.
 Any user with administrative permissions can then install the services on their computer using the installer, zip and password.
 
 The second mode includes the process of creating a new node and therefore requires API credentials and more settings. It is recommended to use credentials with limited numbers nodes and not your fully administrative credentials. If credentials with unlimited permissions is used it is advised to delete all files in Windows `%TEMP%` directory after installation or failure to install since it may disclose secrets. The installer makes it best to remove them but in some scenarios they might be left behind.
