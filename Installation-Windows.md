@@ -49,7 +49,7 @@ The installer MUST be run in either passive or silent mode. Passive shows the GU
 For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.1.exe).  
    
 md5: 9c1f745505cef07fd580cc1be301ec73  ipnett-baas.1.3.0.exe  
-md5: 39e664bbf947252a30277624e0076566  ipnett-baas.1.3.1.exe  
+md5: 7fd437c3a9d75805469fb95c785aeabf  ipnett-baas.1.3.1.exe  
 
 Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`  
 
