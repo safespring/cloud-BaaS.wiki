@@ -46,7 +46,7 @@ Recommended step. More details/guidance to be included here in the future.
 
 ##### 1. Retrieve the bootable ISO image
 
-In the case of Windows, the bootable ISOs of TBMR are _not_ available at IPnett's [distribution site](https://api.cloud.ipnett.se/dist/tbmr/Windows/). The bootable images are based on WinPE 2 for 32-bits Windows and WinPE 4 for 64-bits Windows. This is due to Microsoft Licensing restrictions.
+In the case of Windows, the bootable ISOs of TBMR are _not_ available at IPnett's [distribution site](https://api.cloud.ipnett.se/dist/tbmr/Windows/). The bootable images are based on WinPE 2 for 32-bit Windows and WinPE 4 for 64-bit Windows. This is due to Microsoft Licensing restrictions.
 
 The solution is that each customer site creates its own 32-bit and 64-bit TBMR WinPE images.
 Cristie has a tool called **CRISP** that assists with this.
@@ -54,9 +54,9 @@ Cristie has a tool called **CRISP** that assists with this.
 The requirements for this are:
  * One 32-bit build-host.
  * One 64-bit build-host.
- * Two utils from Microsoft [Download Site](http://www.microsoft.com/download/en/default.aspx):
-  * For 32-bits images: Windows Automated Installation Kit (WAIK) (Cristie suggests the file "6001.18000.080118-1840-kb3aikl_en.iso"
-  * For 64-bits images: Microsoft Windows Assessment and Deployment Kit (WADK) (Cristie suggests to search for "Microsoft Windows Assessment and Deployment Kit (WADK) version 8" in the search bar to find a release dated 31 July 2012)
+ * Two utilities from Microsoft's [Download Site](http://www.microsoft.com/download/en/default.aspx):
+  * For 32-bit images: Windows Automated Installation Kit (WAIK) (Cristie suggests the file "6001.18000.080118-1840-kb3aikl_en.iso"
+  * For 64-bit images: Microsoft Windows Assessment and Deployment Kit (WADK) (Cristie suggests to search for "Microsoft Windows Assessment and Deployment Kit (WADK) version 8" in the search bar to find a release dated 31 July 2012)
  * The CRISP tool comes with the TBMR Suite, which is found at IPnett's [distribution site](https://api.cloud.ipnett.se/dist/tbmr/Windows/) (SetupTBMRSuiteXXX.exe).
 
 For detailed instructions on the use of CRISP, please see the [CRISP guide](https://api.cloud.ipnett.se/dist/tbmr/Windows/CRISP-7-UserGuide.pdf).
