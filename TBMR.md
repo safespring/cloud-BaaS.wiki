@@ -2,9 +2,10 @@
 
 Cristie's Tivoli Bare Machine Recovery allows administrators to restore a physical or virtual machine backed up with TSM into a different hardware profile than the original machine.
 
-TBMR has two parts, as does this guide to TBMR:
- * [Part 1](#TBMR_prep) - The client part, that runs on each backup client machine
- * [Part 2](#TBMR_inst) - The restore software and procedure, to restore a server
+TBMR has three parts, as does this guide to TBMR:
+ * [Part 1](#TBMR_prep) - The restore preparations
+ * [Part 2](#TBMR_inst) - The client part, that runs on each backup client machine
+ * [Part 3](#TBMR_rest) - The restore procedure, to restore a server
 
 The client part of TBMR simply profiles the backup client machine's hardware profile into a file which gets restored by the TSM backup client. TBMR can only be used with servers that have been setup in this way.
 
@@ -125,6 +126,7 @@ Run an incremental backup using IBM TSM backup-archive client
 Schedule a run of tbmrcfg to ensure that the system can recover to the latest
 version. Always run tbmrcfg and incremental backup after system changes.
 
+<a name="TBMR_rest"></a>
 ## Guide to restoring using TBMR
 
 To perform a restore of a machine with TBMR, the following steps must be taken:
@@ -151,6 +153,5 @@ To perform a restore of a machine with TBMR, the following steps must be taken:
      - Click next to start the recovery process 
      - Confirm partition settings
 6. Reboot into recovered OS  
-
 
 
