@@ -138,6 +138,10 @@ To perform a restore of a machine with TBMR, the following steps must be taken:
  6. Optionally partition the devices for the new machine
  7. Restore the old machine into a new system
 
+For further details at this point, please see:
+ * [TBMR For Linux Usage Guide](https://api.cloud.ipnett.se/dist/tbmr/Linux/UserGuide.pdf)
+ * [TBMR For Windows Usage Guide](https://api.cloud.ipnett.se/dist/tbmr/Windows/TBMR-722-UserGuide.pdf)
+
 #### Restore of a Linux machine:
 
 1. Make a bootable USB or DVD with tbmr-7.1.2.linux.x86_64.iso
@@ -153,5 +157,4 @@ To perform a restore of a machine with TBMR, the following steps must be taken:
      - Click next to start the recovery process 
      - Confirm partition settings
 6. Reboot into recovered OS  
-
 
