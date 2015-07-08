@@ -7,7 +7,7 @@ TBMR has three parts, as does this guide to TBMR:
  * [Part 2](#TBMR_inst) - The client part, that runs on each backup client machine
  * [Part 3](#TBMR_rest) - The restore procedure, to restore a server
 
-The client part of TBMR profiles the backup client machine's hardware profile into a file which gets restored by the TSM backup client. TBMR can only be used with servers that have been setup in this way _before_ a crash.
+The client part of TBMR profiles the backup client machine's hardware profile into a file which gets backed up by the TSM backup client. TBMR can only be used with servers that have been setup in this way _before_ a crash.
 
 The restore part requires a bootable ISO image on CD/DVD-ROM or USB or similar. For Linux this software is freely available, but for Windows it must be created by each BaaS customer itself due to Microsoft's licensing restrictions regarding right to redistribute. See the Restore Preparation step below for details on how to create the image.
 
