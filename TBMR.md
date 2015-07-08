@@ -28,7 +28,7 @@ In order to restore a machine, the following preparatory steps needs to be taken
 
 ##### 1. Retrieve the bootable ISO image
 
-The bootable ISOs of TBMR are available at IPnett's [distribution site](https://api.cloud.ipnett.se/dist/tbmr/Linux/). Note that there is one version for 32-bits architectures and another for 64-bit.
+The bootable ISOs of TBMR are available at IPnett's [distribution site](https://api.cloud.ipnett.se/dist/tbmr/Linux/). Note that there is one version for 32-bit architectures and another for 64-bit.
 
 ##### 2. Prepare bootable media (DVD or USB) with this bootable image
 
