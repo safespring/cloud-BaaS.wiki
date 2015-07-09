@@ -6,7 +6,7 @@ It can be run in two modes. The first mode requires that the administrator of th
 Any user with administrative permissions can then install the services on their computer using the installer, zip and password.
 
 The second mode includes the process of creating a new node and therefore requires API credentials and more settings. It is recommended to use credentials with limited numbers nodes and not your fully administrative credentials. If credentials with unlimited permissions is used it is advised to delete all files in Windows `%TEMP%` directory after installation or failure to install since it may disclose secrets. The installer makes it best to remove them but in some scenarios they might be left behind.
-To see options and rules to run simply run `"ipnett-baas.1.3.0.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
+To see options and rules to run simply run `"ipnett-baas.1.3.3.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
   
 ![help](https://api.cloud.ipnett.se/dist/installer/img/help.png)  
 
@@ -80,7 +80,7 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
   
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
-* If the installer for some reason fails to complete it may leave itself as an installed application. This leaves the backup client and TBMR as locked and not possible to upgrade or uninstall. Solution, run `ipnett-baas.1.3.0.exe PASS=justanypassword -uninstall -passive`. This will remove the wrapper application and the applications are set free.  
+* If the installer for some reason fails to complete it may leave itself as an installed application. This leaves the backup client and TBMR as locked and not possible to upgrade or uninstall. Solution, run `ipnett-baas.1.3.3.exe PASS=justanypassword -uninstall -passive`. This will remove the wrapper application and the applications are set free.  
 * If a faulty node configuration zip is detected or lack of credentials the installer will abort with this message. The installer will accept zip's from both the API and the portal.  
 ![dsm.opt Dialogue](https://api.cloud.ipnett.se/dist/installer/img/dsm.opt.png)
   
