@@ -20,7 +20,7 @@ It is recommended to have at least **4 to 5 GB** of free space available for the
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
 
 **Example:**  
-`ipnett-baas.1.3.1.exe PASS=<password> -passive | -silent`
+`ipnett-baas.1.3.2.exe PASS=<password> -passive | -silent`
 
 The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
 
@@ -37,19 +37,19 @@ or run this in PowerShell,
 Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that is read and `COST` is the node costcenter.  
 `DEDUP` and `COMP` is default enabled but can be disabled by setting them `"=0"`. `ENCR` can be set but not in combination with `DEDUP=1`.  
 
-Put the ipnett-baas.1.3.1.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
+Put the ipnett-baas.1.3.2.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
 
 **Example:**  
-`ipnett-baas.1.3.1.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
+`ipnett-baas.1.3.2.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
 The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
 `PLATFORM` is read from the system and cannot be specified.  
 
 ###Downloads  
-For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.1.exe).  
+For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.2.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.2.exe).  
    
-md5: 9c1f745505cef07fd580cc1be301ec73  ipnett-baas.1.3.0.exe  
-md5: 7fd437c3a9d75805469fb95c785aeabf  ipnett-baas.1.3.1.exe  
+md5: 7fd437c3a9d75805469fb95c785aeabf  ipnett-baas.1.3.1.exe
+md5: 70d30c35df378614d91cb31ba129cf33  ipnett-baas.1.3.2.exe  
 
 Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`  
 
@@ -75,6 +75,7 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
  * Space requirement check and dialogue to force install if requirement not met. (5000000000 bytes)
  * Unique exitcodes from each step for faster troubleshoting.
  * Dialogue for node config failures on file and credentail problems.  
+* 1.3.2 Fix for overwriting dsm.opt if it already exists.  
 
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
