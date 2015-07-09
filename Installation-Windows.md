@@ -51,7 +51,7 @@ For all Windows flavors and versions please use this installer, [https://api.clo
 md5: 7fd437c3a9d75805469fb95c785aeabf  ipnett-baas.1.3.1.exe
 md5: 875864f2bd0f67a4270ab195327e3443  ipnett-baas.1.3.3.exe  
 
-Latest URL is `[https://api.cloud.ipnett.se/dist/installer/latest-win](https://api.cloud.ipnett.se/dist/installer/latest-win)`  
+Latest URL is [https://api.cloud.ipnett.se/dist/installer/latest-win](https://api.cloud.ipnett.se/dist/installer/latest-win)  
 
 A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).  
 
