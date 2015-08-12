@@ -14,7 +14,7 @@ What are the plus/minus of the different methods:
 * Takes more CPU and I/O than than the other methods
 
 **Method 2 - Snapshot of whole VM**
-* More complex to install.  Requires a VM that runs the client  outside of the VM being backed up.
+* More complex to install.  Requires a VM that runs the client outside of the VM being backed up.
 * Requires access to vCenter  (admin userid and password)
 * Can restore entire server very fast!
 * Since the backup is done at the disk level, it is more complex to restore files/directories.  TSM keeps tracks of the disks (VMDKs) that are backed up, but do not index the content.
@@ -23,11 +23,11 @@ What are the plus/minus of the different methods:
 **Method 3 - TSM for Virtual Environments**
 *  An advanced way of backing up vSphere.  Backup is do using changed block tracking is vSphere. This enable TSM4VE to do "block level incremental backups".  Only change blocks on the VMDK is backed up.  Saves time and storage.
 * Easier than method 2 when it comes to file restore. Not as good as method 1 though.
-* Can do "instant restore" of crahed VMDKs. For example a crashed H: disk can be logically restored withing seconds.  During the physical restore process the TSM server acts as a file server.  The H: disk is available to read/write during the entire restore!
+* Can do "instant restore" of crahed VMDKs. For example a crashed H: disk can be logically restored within seconds.  During the physical restore process the TSM server acts as a file server.  The H: disk is available to read/write during the entire restore!
 * Can even do "instant restore" of entire VM.   The crashed VM is booted from the TSM server and the migrated to the correct datastore.  All this is done online.
 * Complex setup -  It does require consultancy services to install
 * Requires access to vCenter  (admin userid and password)
-* A lot more ports need to be opened. There are a lot of communication between the VM, the ESX server, the vCeneter server and the server running TSM4VE.
+* A lot more ports need to be opened. There are a lot of communication between the VM, the ESX server, the vCenter server and the server running TSM4VE.
 * The backup can be offloaded to a physical host outside of the vSphere cluster. This saves CPU and I/O in vSpehere.
 
  
