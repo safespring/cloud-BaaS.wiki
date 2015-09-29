@@ -43,7 +43,7 @@ The name and location of these files are important, since they are scheduled fro
 The SQL backup is always done using a separate TSM nodename.
 
 **Step 6**: Download the configuration file from the API.   Unzip the file and a dsm.opt will appear.
-Edit the dsm.opt and the the following two lines  (In the next release this will be done by default - until then do it manually)
+Edit the dsm.opt and add the following two lines  (In the next release this will be done by default - until then do it manually)
 
     SCHEDLOGNAME  "C:\Program Files\tivoli\tsm\TDPSql\dsmsched.log"
     ERRORLOGNAME  "C:\Program Files\tivoli\tsm\TDPSql\dsmerror.log"
@@ -68,7 +68,7 @@ Example
 
 In many cases the tsm scheduler has to be run as a local/domain user.  This is depending on the security settings in SQL.  Make sure to specify an account that can access SQL.
 
-**Step 8**: Associate the TDP node with one or more schedules in the TSM server – using the API.
+**Step 8**: Associate the TDP node with one or more schedules in the TSM server – using the API or the web portal.
 
 **Step 9**: (optional) Exclude the database files from the file backup.  Since we are backing up the SQL server using the TDP for SQL agent it is unnecessary to back up the same files with the file client.
 Add the correct exclude lines to C:\program files\tivoli\tsm\baclient\dsm.opt.   Example:
