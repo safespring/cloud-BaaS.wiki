@@ -97,13 +97,12 @@ There is however one final task to be done before the service is fully activated
 
 ### 2.b) Installation with manual node registration
 
-The manual node registration procedures follows a similar method. Issuing the command
+The manual node registration procedures follows a similar method. Issuing the following command will install the meta-package which depends on TSM:
 
     yum install ipnett-baas
 
-Will install the meta package which depends on TSM.
 It will install TSM and prepare it for operations with the service (i.e. install CA certificates, etc).
-But it will *not* register the client with the service.
+But it will _not_ itself register the client with the service.
 
 The manual routine for node registration is thus described below.
 
