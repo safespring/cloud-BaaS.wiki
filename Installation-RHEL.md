@@ -16,7 +16,7 @@ The repositories are located at https://repo.cloud.ipnett.com/rpm/ (though this 
 ### EL6
 CentOS 6.7 and RedHat EL 6.7 are tested.
 
-    curl -o /etc/pki/rpm-gpg/RPG-GPG-KEY-ipnett \
+    curl -o /etc/pki/rpm-gpg/RPG-GPG-KEY-IPnett \
       https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/unix/rpm/RPM-GPG-KEY-IPnett
     rpm --import /etc/pki/rpm-gpg/RPG-GPG-KEY-IPnett
     curl -o /etc/yum.repos.d/ipnett-el6.repo \
@@ -31,7 +31,7 @@ The commands will:
 ### EL7
 CentOS 7 and RedHat EL 7 are tested.
 
-    curl -o /etc/pki/rpm-gpg/RPG-GPG-KEY-ipnett \
+    curl -o /etc/pki/rpm-gpg/RPG-GPG-KEY-IPnett \
       https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/unix/rpm/RPM-GPG-KEY-IPnett
     rpm --import /etc/pki/rpm-gpg/RPG-GPG-KEY-IPnett
     curl -o /etc/yum.repos.d/ipnett-el7.repo \
