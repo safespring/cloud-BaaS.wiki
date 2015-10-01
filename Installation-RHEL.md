@@ -90,7 +90,7 @@ The platform switch, `-p`, is `RHEL-6` for EL6 like systems and `RHEL-7` for EL7
 More detailed usage instructions are found in the man-page, `man ipnett-baas-setup`.
 Please study the man page to see all the available instructions.
 
-#### 2.a.2) Service activation
+#### 2.a.3) Service activation
 
 `ipnett-baas-setup` will, after a fully successful invocation, on EL6/7 both activate and launch the dsmcad service.
 There is however one final task to be done before the service is fully activated and the client will start to perform backup, which is explained in step 3 below.
