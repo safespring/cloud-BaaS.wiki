@@ -57,7 +57,7 @@ The following command will install a package that contains an enrollment-script,
 
 #### 2.a.2) Automatic enrollment
 
-After successfully having installed the software, the service can be automatically enrolled with by using the  `ipnett-baas-setup` program, whose brief usage instructions are listed below:
+After successfully having installed the software, the service can be automatically enrolled with by using the  `ipnett-baas-setup` program. Brief usage instructions are listed below:
 
     # ipnett-baas-setup 
     /usr/bin/ipnett-baas-setup [-a application] [-c ON|OFF] [-C cost_center] [-d ON|OFF]
@@ -68,7 +68,7 @@ After successfully having installed the software, the service can be automatical
     Also, see man ipnett-baas-setup for more information
     
 The program requires an authentication token to communicate with the API.
-It is recommended that a API key with enrollment capabilities are used to automatically enroll hosts, since these have limited permissions in case of key misplacement.
+It is recommended that an API key with enrollment capabilities are used to automatically enroll hosts, since these have limited permissions due to risk of key misplacement.
 
 The API-key can be given to the program in two ways.
 
@@ -85,7 +85,7 @@ A typical invocation of the script would be something like:
 
     ipnett-baas-setup -f /root/ipnett-baas-credentials.yaml -m user@example.com -C $costcenter -p RHEL-6
 
-The platform switch, `-p`, is `RHEL-6` for EL6 like systems and `RHEL-7` for EL7-like systems.
+The platform switch, `-p`, is `RHEL-6` for EL6-like systems and `RHEL-7` for EL7-like systems.
 
 More detailed usage instructions are found in the man-page, `man ipnett-baas-setup`.
 Please study the man page to see all the available instructions.
