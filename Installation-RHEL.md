@@ -121,7 +121,7 @@ Place the two files according to below:
     /opt/tivoli/tsm/client/ba/bin/dsm.sys
     /opt/tivoli/tsm/client/ba/bin/dsm.opt
 
-#### 2.b.3) 6. Initialize TSM
+#### 2.b.3) Initialize TSM
 
 When you start the TSM client for the first time, you will be prompted for your password. If you get asked for the nodename, accept the default which is configured in dsm.sys already (see previous step).
 
