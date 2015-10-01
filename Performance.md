@@ -255,11 +255,11 @@ To enable client side deduplication, simply add:
     DEDUPLICATION    yes
     ENABLEDEDUPCACHE yes
 
-If you don't enable the DEDUPCACHE, it will ask the server it this
+If you don't enable the DEDUPCACHE, TSM will ask the server if this
 particular piece of data has been seen before, so this may be a far
 slower option for large backup jobs compared to checking against a
-local file.  It will reduce the network traffic though. Good for
-satellite links or cell phone Internet I guess.
+local file.  It will increase network chattyness. Local deduplication
+is good for satellite links or cell phone Internet.
 
 To set the local cache size (in megabytes, 256 MB is the default):
 
