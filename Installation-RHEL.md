@@ -33,7 +33,7 @@ CentOS 7 and RedHat EL 7 are tested.
 
     curl -o /etc/pki/rpm-gpg/RPM-GPG-KEY-IPnett \
       https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/unix/rpm/RPM-GPG-KEY-IPnett
-    rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-IPnett
+    rpmkeys --import /etc/pki/rpm-gpg/RPM-GPG-KEY-IPnett
     curl -o /etc/yum.repos.d/ipnett-el7.repo \
       https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/unix/rpm/ipnett-el7.repo
     
