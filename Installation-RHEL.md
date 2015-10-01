@@ -16,9 +16,10 @@ The repositories are located at https://repo.cloud.ipnett.com/rpm/ (though this 
 ### EL6
 CentOS 6.7 and RedHat EL 6.7 are tested.
 The following three commands will:
-  1. Download our RPM GPG signing key,
-  2. Import the key,
-  3. Install the repo file for use by the package managemenet system.
+
+1. Download our RPM GPG signing key,
+2. Import the key,
+3. Install the repo file for use by the package management system.
 
     curl -o /etc/pki/rpm-gpg/RPG-GPG-KEY-ipnett \
       https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/unix/rpm/RPM-GPG-KEY-IPnett
@@ -29,9 +30,10 @@ The following three commands will:
 ### EL7
 CentOS 7 and RedHat EL 7 are tested.
 The following three commands will:
-  1. Download our RPM GPG signing key,
-  2. Import the key,
-  3. Install the repo file for use by the package managemenet system.
+
+1. Download our RPM GPG signing key,
+2. Import the key,
+3. Install the repo file for use by the package management system.
 
     curl -o /etc/pki/rpm-gpg/RPG-GPG-KEY-ipnett \
       https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/unix/rpm/RPM-GPG-KEY-IPnett
