@@ -46,7 +46,7 @@ The commands will:
 
 ## 2. Installation of software
 
-Now you must decide whether you want to install a package which allows for automatic node registration or if you prefer to do a in other ways managed node registration.
+Now you must decide whether you want to install a package which allows for automatic node registration or if you prefer, for one reason or another, to manage the node registration yourself.
 
 ### 2.a) Installation with automatic node registration
 
