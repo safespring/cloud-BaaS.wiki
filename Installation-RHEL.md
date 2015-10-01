@@ -51,13 +51,13 @@ Now you must decide whether you want to install a package which allows for autom
 ### 2.a) Installation with automatic node registration
 
 #### 2.a.1) Installation of software
-The following command will install a package that contains a enrollment-script, and it depends on the regular `ipnett-baas` package, which in turn depends on the TSM software:
+The following command will install a package that contains an enrollment-script, and it depends on the regular `ipnett-baas` package, which in turn depends on the TSM software:
 
 `yum install ipnett-baas-setup`
 
 #### 2.a.2) Automatic enrollment
 
-After successfully having installed the software, the service can be automatically enrolled with by using the program `ipnett-baas-setup` program, whose brief usage instructions are listed below:
+After successfully having installed the software, the service can be automatically enrolled with by using the  `ipnett-baas-setup` program, whose brief usage instructions are listed below:
 
     # ipnett-baas-setup 
     /usr/bin/ipnett-baas-setup [-a application] [-c ON|OFF] [-C cost_center] [-d ON|OFF]
