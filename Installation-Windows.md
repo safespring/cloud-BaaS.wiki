@@ -1,12 +1,12 @@
 #Auto installation
 
-This installer installs the TSM BA Client and services and the TBMR client and licenses. **At this point this is only for new installations**. It detects 32-bit or 64-bit platforms and contains both versions. Administative priviledges is required for all installations.  
+This installer installs the TSM BA Client and services and the TBMR client and licenses. It detects 32-bit or 64-bit platforms and contains both versions. Administative priviledges is required for all installations.  
 
 It can be run in two modes. The first mode requires that the administrator of the service has created a node and checked out the config file, dsm-nodenamexyz.zip, and have the password this node.
 Any user with administrative permissions can then install the services on their computer using the installer, zip and password.
 
 The second mode includes the process of creating a new node and therefore requires API credentials and more settings. It is recommended to use credentials with limited numbers nodes and not your fully administrative credentials. If credentials with unlimited permissions is used it is advised to delete all files in Windows `%TEMP%` directory after installation or failure to install since it may disclose secrets. The installer makes it best to remove them but in some scenarios they might be left behind.
-To see options and rules to run simply run `"ipnett-baas.1.3.3.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
+To see options and rules to run simply run `"ipnett-baas.2.0.1.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
   
 ![help](https://api.cloud.ipnett.se/dist/installer/img/help.png)  
 
@@ -20,9 +20,9 @@ It is recommended to have at least **4 to 5 GB** of free space available for the
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
 
 **Example:**  
-`ipnett-baas.1.3.3.exe PASS=<password> -passive | -silent`
+`ipnett-baas.2.0.1.exe PASS=<password> (-passive | -silent)`
 
-The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
+The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
 
 ###Mode 2
 In order to use the fully automated install you must generate your secret token based on your access keys. The access token only needs to be generated once and on any machine with openssl or PowerShell.  
@@ -35,21 +35,23 @@ or run this in PowerShell,
 `[System.Convert]::ToBase64String($b)`
 
 Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that is read and `COST` is the node costcenter.  
-`DEDUP` and `COMP` is default enabled but can be disabled by setting them `"=0"`. `ENCR` can be set but not in combination with `DEDUP=1`.  
+`DEDUP` and `COMP` is default enabled but can be disabled by setting them `"=0"`. `ENCR` can be set but not in combination with `DEDUP=1`.
+For updates when already running UPDATE=1 can be used. It is not possible to downgrade.
+To rerun the TBMR part only and because of TBMR license failures you can run with TBMRONLY=1.
 
-Put the ipnett-baas.1.3.3.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
+Put the ipnett-baas.2.0.1.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
 
 **Example:**  
-`ipnett-baas.1.3.3.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> -silent | -passive`  
-The installer MUST be run in either passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
+`ipnett-baas.2.0.1.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> (-silent | -passive)`  
+The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
 `PLATFORM` is read from the system and cannot be specified.  
 
 ###Downloads  
-For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.3.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.1.3.3.exe).  
+For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.1.exe).  
    
-md5: 7fd437c3a9d75805469fb95c785aeabf  ipnett-baas.1.3.1.exe
 md5: 875864f2bd0f67a4270ab195327e3443  ipnett-baas.1.3.3.exe  
+md5: 9d794187ca16739b3e520422ec9fbe00  ipnett-baas.2.0.1.exe 
 
 Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`
 
@@ -63,7 +65,7 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
 * 1.0.1 Bugfix version for Windows 8, 8.1 and 2012.
  *  Handle cleanup when running RDP with per session temporary folders.
 * 1.2 Bugfix, really surpress reboot on vcredist update.
- * New TSM client, 7.2.1.0
+ * New TSM client, 7.1.2.0
  * Oneforall installer for all MS.
 * 1.2.2 Bugfix, correctly exit if node creation or config checkout fails when running mode 2.
  * Extended checking and logging for troubleshooting.
@@ -76,13 +78,30 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
  * Unique exitcodes from each step for faster troubleshoting.
  * Dialogue for node config failures on file and credentail problems.  
 * 1.3.2 Fix for overwriting dsm.opt if it already exists.  
-* 1.3.3 Fix for more robust handling of configuration zip file. Can be run from shared and read-only media.  
+* 1.3.3 Fix for more robust handling of configuration zip file. Can be run from shared and read-only media.
+* 2.0.1
+ * RESTinTBMR license API used handle TBMR license.
+ * Allow update of old installations and without cretentials, UPDATE=1.
+ * Allow running TBMR only through modify/repair, TBMRONLY=1.
+ * Modifies dsm.opt, adding a PRESCHEDULECMD
+ * Creates and updates C:\Program Files\Cristie\TBMR\TBMRcfgWrapper.cmd script to secure running tbmr BEFORE each backup by above PRESCHEDULECMD.
+ * Leaves a binary file, C:\Program Files\Cristie\TBMR\wget.exe for future use to report missing drivers.
+   GNU Wget 1.11.4  http://gnuwin32.sourceforge.net/packages/wget.htm
+ * Not forced to do passive or silent mode.
+ * New TSM version, 7.1.3.0
+ * Stays in ARP to handle updates.
+ * Warns if TBMR licensing fails.
+ * Hides secrets in logfiles natively.
   
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
-* If the installer for some reason fails to complete it may leave itself as an installed application. This leaves the backup client and TBMR as locked and not possible to upgrade or uninstall. Solution, run `ipnett-baas.1.3.3.exe PASS=justanypassword -uninstall -passive`. This will remove the wrapper application and the applications are set free.  
 * If a faulty node configuration zip is detected or lack of credentials the installer will abort with this message. The installer will accept zip's from both the API and the portal.  
 ![dsm.opt Dialogue](https://api.cloud.ipnett.se/dist/installer/img/dsm.opt.png)
+* If the licensing of TBMR fails you can be asked to rerun the installer again with TBMRONLY=1.  
+![License fail dialogue](https://api.cloud.ipnett.se/dist/installer/img/TBMRfail.png)
+
+###Report problems
+In case of reporting a problem please include ALL logfiles from %TEMP% named IPnett*.*, BaaS*.* and Cristie*.*.
   
 ###Simple launch script
 This script will start a incremental backup and keep the window open until it's manually closed. This makes it possible to verify a successful backup. Feel free to modify to your own needs. (Right click and 'Save target as...') [Download here](https://api.cloud.ipnett.se/dist/installer/RunBaaS.cmd).    
