@@ -20,7 +20,7 @@ It is recommended to have at least **4 to 5 GB** of free space available for the
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
 
 **Example:**  
-`ipnett-baas.2.0.1.exe PASS=<password> (-passive | -silent)`
+`ipnett-baas.2.0.2.exe PASS=<password> (-passive | -silent)`
 
 The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
 
@@ -39,19 +39,19 @@ Mode two requires a few more parameters in order to create the node. `TOKEN` is 
 For updates when already running UPDATE=1 can be used. It is not possible to downgrade.
 To rerun the TBMR part only and because of TBMR license failures you can run with TBMRONLY=1.
 
-Put the ipnett-baas.2.0.1.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
+Put the ipnett-baas.2.0.2.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
 
 **Example:**  
-`ipnett-baas.2.0.1.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> (-silent | -passive)`  
+`ipnett-baas.2.0.2.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> (-silent | -passive)`  
 The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
 `PLATFORM` is read from the system and cannot be specified.  
 
 ###Downloads  
-For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.1.exe).  
+For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.2.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.2.exe).  
    
 md5: 875864f2bd0f67a4270ab195327e3443  ipnett-baas.1.3.3.exe  
-md5: 9d794187ca16739b3e520422ec9fbe00  ipnett-baas.2.0.1.exe 
+md5: e2506cc23e911e4dad07f5d37de4389a  ipnett-baas.2.0.2.exe  
 
 Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`
 
@@ -92,6 +92,8 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
  * Stays in ARP to handle updates.
  * Warns if TBMR licensing fails.
  * Hides secrets in logfiles natively.
+* 2.0.2 Fix for PRESCHEDULECMD failing scheduled backups.
+ * Fix for expired TBMR maintenance date.
   
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
