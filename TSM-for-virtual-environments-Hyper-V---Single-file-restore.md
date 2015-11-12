@@ -45,7 +45,8 @@ Start the "Tivoli Storage Manager Recovery Agent" and give some basic communicat
     Server address:       localhost
     Server port:          1800
     Asnodename            Use this method
-    Authentication node:  The node name of your local machine. See C:\program files\Tivoli\tsm\baclient\dsm.opt
+    Authentication node:  The node name of your local machine. 
+                          (See C:\program files\Tivoli\tsm\baclient\dsm.opt for nodename)
     Password              Keep the entry blank and put a mark at "Use password access generate"
     Target node:          The node name that owns the backups (datacenter node, or cluster node)
 
