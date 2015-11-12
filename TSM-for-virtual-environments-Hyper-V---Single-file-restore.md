@@ -90,15 +90,18 @@ The iSCSI initiator name is shown in the iSCSI initiator configuration window of
     Click OK.
 
     The next screen shows the type, condition, and size of the Foreign Disk.
-Click OK and wait for the disk to be imported.
-3) When the disk import completes, press F5 (refresh). The mounted iSCSI
-snapshot is visible and contains an assigned drive letter. If drive letters
-are not automatically assigned, right-click the required partition and
-select Change Drive Letters or Paths. Click Add and select a drive
-letter.
-4. Open Windows Explorer (or other utility) and browse the mounted snapshot
-for a file restore operation.
-5. After the file is restored, complete these tasks:
-a. Disconnect each iSCSI target by using the iSCSI Initiator Properties dialog.
-b. Dismount the volume from Step 2 by selecting the volume in the Tivoli
-Storage Manager recovery agent GUI and clicking Dismount
+    Click OK and wait for the disk to be imported.
+
+    When the disk import completes, press F5 (refresh). The mounted iSCSI
+    snapshot is visible and contains an assigned drive letter. If drive letters
+    are not automatically assigned, right-click the required partition and
+    select Change Drive Letters or Paths. Click Add and select a drive
+    letter.
+
+    Open Windows Explorer (or other utility) and browse the mounted snapshot
+    for a file restore operation.
+
+    After the file is restored, complete these tasks:
+
+    * Disconnect each iSCSI target by using the iSCSI Initiator Properties dialog.
+    * Dismount the volume by selecting the volume in the Tivoli Storage Manager recovery agent GUI and clicking Dismount
