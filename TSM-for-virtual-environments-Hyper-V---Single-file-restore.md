@@ -35,3 +35,16 @@ Since the software used for file level restore doesn't support SSL we have to us
 * Run the app "stunnel Service install" from the start menu.  This will install the stunnel service.
 
 * Start the service, either the normal windows way, or by running the app "stunnel Service Start".  The service will start automatically after reboots.
+
+# Usage
+
+Start the "Tivoli Storage Manager Recovery Agent" and give some basic communications information:
+#
+    Server address:  localhost
+    Server port:     1800
+    Asnodename - use this method
+    Authentication node:   The node name of your local machine. See C:\program files\Tivoli\tsm\baclient\dsm.opt
+    Password - keep the entry blank and put a mark at "Use password access generate"
+    Target node:     The node name that owns the backups (datacenter node, or cluster node)
+
+
