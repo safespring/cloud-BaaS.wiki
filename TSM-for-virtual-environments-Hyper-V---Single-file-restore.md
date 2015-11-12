@@ -4,7 +4,7 @@ Since the software used for file level restore doesn't support SSL we have to us
 
 * Download stunnel.  It can be found here https://www.stunnel.org/downloads.html
 
-* Install stunnel - Use the deault values to start with. It will ask you for details about your organisation. Since we only use stunnel for outgoing traffic it has little importance what you say.  Make sure you answer localhost on the last question though.
+* Install stunnel - Use the default values to start with. It will ask you for details about your organisation. Since we only use stunnel for outgoing traffic it has little importance what you say.  Make sure you answer localhost on the last question though. Example:
 
 #
      You are about to be asked to enter information that will be incorporated
@@ -21,7 +21,7 @@ Since the software used for file level restore doesn't support SSL we have to us
      Organizational Unit Name (eg, section) [Provisional CA]:IPnett
      Common Name (FQDN of your server) [localhost]:
 
-* Download the file IPnett-Cloud-Root-CA.pem from XXXX and put it in C:\Program Files (x86)\stunnel\config\IPnett-Cloud-Root-CA.pem 
+* Download the file https://raw.githubusercontent.com/IPnett/cloud-BaaS/master/pki/IPnett-Cloud-Root-CA.pem and put it in C:\Program Files (x86)\stunnel\config\IPnett-Cloud-Root-CA.pem 
 
 * Replace the content of C:\Program Files (x86)\stunnel\config\stunnel.conf with the following:
 
@@ -32,7 +32,7 @@ Since the software used for file level restore doesn't support SSL we have to us
     connect = tsm1-v4.cloud.ipnett.se:1600
     verify = 2
     checkhost = tsm1.cloud.ipnett.se
-    CAfile = C:\Program Files\stunnel\config\stunnel-tsm.pem
+    CAfile = C:\Program Files\stunnel\config\IPnett-Cloud-Root-CA.pem
 
 * Run the app "stunnel Service install" from the start menu.  This will install the stunnel service.
 
