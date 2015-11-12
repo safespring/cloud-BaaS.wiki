@@ -2,12 +2,11 @@
 
 Since the software used for file level restore doesn't support SSL we have to use stunnel to encrypt the traffic to/from the TSM server.
 
-1. Download stunnel.  It can be found here https://www.stunnel.org/downloads.html
+* Download stunnel.  It can be found here https://www.stunnel.org/downloads.html
 
-2. Install stunnel - Use the deault values to start with. 
+* Install stunnel - Use the deault values to start with. It will ask you for details about your organisation. Since we only use stunnel for outgoing traffic it has little importance what you say.  Make sure you answer localhost on the last question though.
 
-     It will ask you for details about your organisation. Since we only use stunnel for outgoing traffic it has little importance what you say.  Make sure you answer localhost on the last question though.
-
+#
      You are about to be asked to enter information that will be incorporated
      into your certificate request.
      What you are about to enter is what is called a Distinguished Name or a DN.
@@ -21,3 +20,18 @@ Since the software used for file level restore doesn't support SSL we have to us
      Organization Name (eg, company) [Stunnel Developers]:IPnett
      Organizational Unit Name (eg, section) [Provisional CA]:IPnett
      Common Name (FQDN of your server) [localhost]:
+
+* Replace the content of C:\Program Files (x86)\stunnel\config\stunnel.conf with the following:
+
+#
+    [cleartext-tsm]
+    client = yes
+    accept = 127.0.0.1:1800
+    connect = tsm1-v4.cloud.ipnett.se:1600
+    verify = 2
+    checkhost = tsm1.cloud.ipnett.se
+    CAfile = C:\Program Files\stunnel\config\stunnel-tsm.pem
+
+* Run the app "stunnel Service install" from the start menu.  This will install the stunnel service.
+
+* Start the service, either the normal windows way, or by running the app "stunnel Service Start".  The service will start automatically after reboots.
