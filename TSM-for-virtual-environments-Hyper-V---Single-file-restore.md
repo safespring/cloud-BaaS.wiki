@@ -21,6 +21,8 @@ Since the software used for file level restore doesn't support SSL we have to us
      Organizational Unit Name (eg, section) [Provisional CA]:IPnett
      Common Name (FQDN of your server) [localhost]:
 
+* Download the file IPnett-Cloud-Root-CA.pem from XXXX and put it in C:\Program Files (x86)\stunnel\config
+
 * Replace the content of C:\Program Files (x86)\stunnel\config\stunnel.conf with the following:
 
 #
