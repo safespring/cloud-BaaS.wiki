@@ -40,7 +40,15 @@ Since the software used for file level restore doesn't support SSL we have to us
 
 # Usage
 
-Start the "Tivoli Storage Manager Recovery Agent" and give some basic communications information:
+
+* On the Tivoli Storage Manager recovery agent system (most cases the physical host), open port 3260 in the Windows client firewall.
+
+* Record the iSCSI initiator name on the system where data is to be restored (Normally a virtual machine)
+The iSCSI initiator name is shown in the iSCSI initiator configuration window of the Control Panel. For example: _iqn.1991-05.com.microsoft:hypervtest.rantila.local_
+
+
+* Start the "Tivoli Storage Manager Recovery Agent" (on physical host) and give some basic communications information:
+
 #
     Server address:       localhost
     Server port:          1800
@@ -52,4 +60,45 @@ Start the "Tivoli Storage Manager Recovery Agent" and give some basic communicat
                           Put a mark at "Use password access generate"
     Target node:          The node name that owns the backups (cluster node)
 
+* Complete the Select TSM server that ends witk _localhost_ and Select snapshot dialogs and click Mount.
 
+* In the Choose mount destination dialog, select Mount an iSCSI target.
+
+* Create a target name. Make sure that it is unique and that you can identify it from the system that runs the iSCSI initiator. For example: VM_OSCAR_TUE_C_DISK
+
+* Enter the iSCSI Initiator name that was recorded above and click OK.
+
+* Verify that the volume you just mounted is displayed in the Mounted Volumes field.
+
+* Locate and start the iSCSI Initiator program on the initiator system that was selected above (the VM)
+
+#
+    Connect to the iSCSI target:
+    In the Targets tab, enter the TCP/IP address of the Tivoli Storage
+    Manager recovery agent (iSCSI target - physical host) in the target dialog. 
+    Click Quick Connect.
+
+    The Quick Connect dialog shows a target that matches the target name
+    that was specified in above (VM_OSCAR_TUE_C_DISK). If it is not already 
+    connected, select this target and click Connect.
+
+    On the initiator system, go to Control Panel > Administrative Tools >
+    Computer Management > Storage > Disk Management.
+
+    If the mounted iSCSI target is listed as Type=Foreign, right-click Foreign 
+    Disk and select Import Foreign Disks. The Foreign Disk Group is selected. 
+    Click OK.
+
+    The next screen shows the type, condition, and size of the Foreign Disk.
+Click OK and wait for the disk to be imported.
+3) When the disk import completes, press F5 (refresh). The mounted iSCSI
+snapshot is visible and contains an assigned drive letter. If drive letters
+are not automatically assigned, right-click the required partition and
+select Change Drive Letters or Paths. Click Add and select a drive
+letter.
+4. Open Windows Explorer (or other utility) and browse the mounted snapshot
+for a file restore operation.
+5. After the file is restored, complete these tasks:
+a. Disconnect each iSCSI target by using the iSCSI Initiator Properties dialog.
+b. Dismount the volume from Step 2 by selecting the volume in the Tivoli
+Storage Manager recovery agent GUI and clicking Dismount
