@@ -40,6 +40,13 @@ Since the software used for file level restore doesn't support SSL we have to us
 
 # Usage
 
+The restore process is a 2-step processs.  
+
+* One system mounts restore image from the TSM server and presents it as an ISCSI disk. This is in most cases the physical host. 
+
+* The virtual machine will then mount the ISCSI disk from the server above.
+
+You can see the physical host as an disk array and the VM as a server that uses the disk. The step to make this happen is:
 
 * On the Tivoli Storage Manager recovery agent system (most cases the physical host), open port 3260 in the Windows client firewall.
 
@@ -47,7 +54,7 @@ Since the software used for file level restore doesn't support SSL we have to us
 The iSCSI initiator name is shown in the iSCSI initiator configuration window of the Control Panel. For example: _iqn.1991-05.com.microsoft:hypervtest.rantila.local_
 
 
-* Start the "Tivoli Storage Manager Recovery Agent" (on physical host) and give some basic communications information:
+* Start the "Tivoli Storage Manager Recovery Agent" (on physical host) and give some basic communications information- After the first run most of these are rembered and you don't have to fill in them next time:
 
 #
     Server address:       localhost
@@ -64,7 +71,7 @@ The iSCSI initiator name is shown in the iSCSI initiator configuration window of
 
 * In the Choose mount destination dialog, select Mount an iSCSI target.
 
-* Create a target name. Make sure that it is unique and that you can identify it from the system that runs the iSCSI initiator. For example: VM_OSCAR_TUE_C_DISK
+* Create a target name (name of the disk). Make sure that it is unique and that you can identify it from the system that runs the iSCSI initiator. For example: VM_OSCAR_TUE_C_DISK
 
 * Enter the iSCSI Initiator name that was recorded above and click OK.
 
@@ -104,4 +111,5 @@ The iSCSI initiator name is shown in the iSCSI initiator configuration window of
     After the file is restored, complete these tasks:
 
     * Disconnect each iSCSI target by using the iSCSI Initiator Properties dialog.
-    * Dismount the volume by selecting the volume in the Tivoli Storage Manager recovery agent GUI and clicking Dismount
+    * Dismount the volume by selecting the volume in the Tivoli Storage Manager 
+      recovery agent GUI and clicking Dismount
