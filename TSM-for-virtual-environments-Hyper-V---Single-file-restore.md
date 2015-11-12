@@ -6,16 +6,21 @@ Since the software used for file level restore doesn't support SSL we have to us
 
 2. Install stunnel - Use the deault values to start with. It will ask you for details about your organisation. Since we only use stunnel for outgoing traffic it has little importance what you say.  Make sure you answer localhost on the last question though.
 
-`You are about to be asked to enter information that will be incorporated`
-`into your certificate request.`
-`What you are about to enter is what is called a Distinguished Name or a DN.`
-`There are quite a few fields but you can leave some blank`
-`For some fields there will be a default value,`
-`If you enter '.', the field will be left blank.`
-  
-`Country Name (2 letter code) [PL]:SE`
-`State or Province Name (full name) [Mazovia Province]:Stockholm`
-`Locality Name (eg, city) [Warsaw]:Stockholm`
-`Organization Name (eg, company) [Stunnel Developers]:IPnett`
-`Organizational Unit Name (eg, section) [Provisional CA]:IPnett`
-`Common Name (FQDN of your server) [localhost]:`
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+
+Country Name (2 letter code) [PL]:SE
+
+State or Province Name (full name) [Mazovia Province]:Stockholm
+
+Locality Name (eg, city) [Warsaw]:Stockholm
+
+Organization Name (eg, company) [Stunnel Developers]:IPnett
+
+Organizational Unit Name (eg, section) [Provisional CA]:IPnett
+
+Common Name (FQDN of your server) [localhost]:
