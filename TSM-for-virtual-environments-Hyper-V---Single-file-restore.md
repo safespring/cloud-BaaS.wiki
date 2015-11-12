@@ -12,7 +12,7 @@ Since the software used for file level restore doesn't support SSL we have to us
 > There are quite a few fields but you can leave some blank
 > For some fields there will be a default value,
 > If you enter '.', the field will be left blank.
-> -----
+>  
 > Country Name (2 letter code) [PL]:SE
 > State or Province Name (full name) [Mazovia Province]:Stockholm
 > Locality Name (eg, city) [Warsaw]:Stockholm
