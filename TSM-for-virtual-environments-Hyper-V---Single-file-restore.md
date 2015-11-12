@@ -21,7 +21,7 @@ Since the software used for file level restore doesn't support SSL we have to us
      Organizational Unit Name (eg, section) [Provisional CA]:IPnett
      Common Name (FQDN of your server) [localhost]:
 
-* Download the file IPnett-Cloud-Root-CA.pem from XXXX and put it in C:\Program Files (x86)\stunnel\config
+* Download the file IPnett-Cloud-Root-CA.pem from XXXX and put it in C:\Program Files (x86)\stunnel\config\IPnett-Cloud-Root-CA.pem 
 
 * Replace the content of C:\Program Files (x86)\stunnel\config\stunnel.conf with the following:
 
@@ -42,11 +42,11 @@ Since the software used for file level restore doesn't support SSL we have to us
 
 Start the "Tivoli Storage Manager Recovery Agent" and give some basic communications information:
 #
-    Server address:  localhost
-    Server port:     1800
-    Asnodename - use this method
-    Authentication node:   The node name of your local machine. See C:\program files\Tivoli\tsm\baclient\dsm.opt
-    Password - keep the entry blank and put a mark at "Use password access generate"
-    Target node:     The node name that owns the backups (datacenter node, or cluster node)
+    Server address:       localhost
+    Server port:          1800
+    Asnodename            Use this method
+    Authentication node:  The node name of your local machine. See C:\program files\Tivoli\tsm\baclient\dsm.opt
+    Password              Keep the entry blank and put a mark at "Use password access generate"
+    Target node:          The node name that owns the backups (datacenter node, or cluster node)
 
 
