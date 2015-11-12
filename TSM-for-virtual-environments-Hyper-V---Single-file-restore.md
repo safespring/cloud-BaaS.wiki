@@ -14,13 +14,8 @@ For some fields there will be a default value,
 If you enter '.', the field will be left blank.
 
 Country Name (2 letter code) [PL]:SE
-
 State or Province Name (full name) [Mazovia Province]:Stockholm
-
 Locality Name (eg, city) [Warsaw]:Stockholm
-
 Organization Name (eg, company) [Stunnel Developers]:IPnett
-
 Organizational Unit Name (eg, section) [Provisional CA]:IPnett
-
 Common Name (FQDN of your server) [localhost]:
