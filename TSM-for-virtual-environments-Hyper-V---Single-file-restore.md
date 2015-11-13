@@ -46,7 +46,7 @@ The restore process is a 2-step processs.
 
 * The virtual machine will then mount the ISCSI disk from the server above.
 
-You can see the physical host as an disk array and the VM as a server that uses the disk. The step to make this happen is:
+You can see the physical host as an disk array and the VM as a server that uses the disk. The steps to make this happen are:
 
 * On the Tivoli Storage Manager recovery agent system (most cases the physical host), open port 3260 in the Windows client firewall.
 
