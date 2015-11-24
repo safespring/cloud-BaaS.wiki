@@ -6,7 +6,7 @@ It can be run in two modes. The first mode requires that the administrator of th
 Any user with administrative permissions can then install the services on their computer using the installer, zip and password.
 
 The second mode includes the process of creating a new node and therefore requires API credentials and more settings. It is recommended to use credentials with limited numbers nodes and not your fully administrative credentials. If credentials with unlimited permissions is used it is advised to delete all files in Windows `%TEMP%` directory after installation or failure to install since it may disclose secrets. The installer makes it best to remove them but in some scenarios they might be left behind.
-To see options and rules to run simply run `"ipnett-baas.2.0.2.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
+To see options and rules to run simply run `"ipnett-baas.2.0.3.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
   
 ![help](https://api.cloud.ipnett.se/dist/installer/img/help.png)  
 
@@ -20,7 +20,7 @@ It is recommended to have at least **4 to 5 GB** of free space available for the
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
 
 **Example:**  
-`ipnett-baas.2.0.2.exe PASS=<password> (-passive | -silent)`
+`ipnett-baas.2.0.3.exe PASS=<password> (-passive | -silent)`
 
 The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
 
@@ -39,19 +39,19 @@ Mode two requires a few more parameters in order to create the node. `TOKEN` is 
 For updates when already running UPDATE=1 can be used. It is not possible to downgrade.
 To rerun the TBMR part only and because of TBMR license failures you can run with TBMRONLY=1.
 
-Put the ipnett-baas.2.0.2.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
+Put the ipnett-baas.2.0.3.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
 
 **Example:**  
-`ipnett-baas.2.0.2.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> (-silent | -passive)`  
+`ipnett-baas.2.0.3.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> (-silent | -passive)`  
 The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
 `PLATFORM` is read from the system and cannot be specified.  
 
 ###Downloads  
-For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.2.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.2.exe).  
+For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.3.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.0.3.exe).  
    
 md5: 875864f2bd0f67a4270ab195327e3443  ipnett-baas.1.3.3.exe  
-md5: e2506cc23e911e4dad07f5d37de4389a  ipnett-baas.2.0.2.exe  
+md5: 55ebb62a250269e9f5e7b1e6b324fe5c  ipnett-baas.2.0.3.exe  
 
 Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`
 
@@ -94,7 +94,8 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
  * Hides secrets in logfiles natively.
 * 2.0.2 Fix for PRESCHEDULECMD failing scheduled backups.
  * Fix for expired TBMR maintenance date.
-  
+* 2.0.3 Fix for TBMR license failure.
+
 ###Pitfalls
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
 * If a faulty node configuration zip is detected or lack of credentials the installer will abort with this message. The installer will accept zip's from both the API and the portal.  
