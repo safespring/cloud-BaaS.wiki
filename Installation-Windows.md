@@ -97,6 +97,7 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
 * 2.0.3 Fix for TBMR license failure.
 
 ###Pitfalls
+* Make sure you have no spaces in the path from where you run the installer. The path cannot be escaped by the Wix installer so it will be an offset in the input paramters.
 * When installing with Anti-Malware program running it may delete installer files since they are wrapped with 7-Zip SFX maker. This may trigger false positve on anti malware. Solution, temporary disable your AM software.
 * If a faulty node configuration zip is detected or lack of credentials the installer will abort with this message. The installer will accept zip's from both the API and the portal.  
 ![dsm.opt Dialogue](https://api.cloud.ipnett.se/dist/installer/img/dsm.opt.png)
