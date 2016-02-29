@@ -47,6 +47,10 @@ The installer can be run in either manually, passive or silent mode. Passive sho
 
 `PLATFORM` is read from the system and cannot be specified.  
 
+###Updates
+The installation can be updated and completed with both new TSM and TBMR version if the installer is run with the UPDATE argument. `ipnett-baas.2.1.1.exe UPDATE=1`.
+Then the same nodename and configuration is kept and all components is updated if required. If only TBMR should be installed or updated it can be run with the TBMRONLY argument. `ipnett-baas.2.1.1.exe TBMRONLY=1`. This method can also be used to license TBMR if it is trail or unlicensed for some reason.
+
 ###Downloads  
 For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.1.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.1.1.exe).  
 
@@ -101,7 +105,7 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
  * Certificates bundled for all wget requests.
  * Improved logging for easier troubleshooting.
  * Warns and aborts if space in path from where the installer is run. See Pitfalls.
- 
+  
 
 ###Pitfalls
 * Make sure you have no spaces in the path from where you run the installer. The path cannot be escaped by the Wix installer so it will be an offset in the input paramters.
