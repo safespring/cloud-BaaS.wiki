@@ -137,7 +137,7 @@ Required files - (Right click and 'Save as...'):
 1. Download the required files according to above into a temporary folder
 
 2. Run 7.1.1.0-TIV-TSMBAC-WinX64.exe to install the program and *hold* at the following point: 
-![Tivoli Storage Manager Client - InstallShield Wizard](http://cloud.ipnett.se/static/png/TSMBAC_ISWizard.png)
+![Tivoli Storage Manager Client - InstallShield Wizard](https://api.cloud.ipnett.se/dist/installer/img/TSMBAC_ISWizard.png)
 
     2a. The installation process will by default require a reboot, due to the installation of a couple of VC redistributables.
 
