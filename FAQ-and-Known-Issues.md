@@ -8,6 +8,10 @@
 
 - See our [TBMR installation guide](TBMR)
 
+## When will Operating System X version Y be fully supported by TSM?
+
+IBMs official stance on the issue is that they will have a working client "within 6 months of the release", but it usually is faster than that.
+
 ## What known issues are there with the clients and the services on top of TSM?
 
 * You currently can't take backups of files with dates outside 1970-Jan-1 00:00 and 2105-Feb-07. TSM uses 0 to represent both the date 1970-Jan-1 00:00 but also to mark expired files in the inventory, so files before that have undefined date stamps.
