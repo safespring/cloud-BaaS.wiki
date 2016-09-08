@@ -6,13 +6,13 @@ It can be run in two modes. The first mode requires that the administrator of th
 Any user with administrative permissions can then install the services on their computer using the installer, zip and password.
 
 The second mode includes the process of creating a new node and therefore requires API credentials and more settings. It is recommended to use credentials with limited numbers nodes and not your fully administrative credentials. If credentials with unlimited permissions is used it is advised to delete all files in Windows `%TEMP%` directory after installation or failure to install since it may disclose secrets. The installer makes it best to remove them but in some scenarios they might be left behind.
-To see options and rules to run simply run `"ipnett-baas.2.2.0.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
+To see options and rules to run simply run `"ipnett-baas.2.2.1.exe -help"`. All installer parameters must be in CAPITAL letters. Flags can be in lower case.  
   
 ![help](https://api.cloud.ipnett.se/dist/installer/img/help.png)  
 
 **The installation process may take up to 25 minutes to complete. Especially "TBMR Installation" may take quite a long time.**  
 
-##Space reguirements  
+##Space requirements  
 It is recommended to have at least **4 to 5 GB** of free space available for these services. Space is depening on TBMR driver collection and may vary between different hardware/platforms. The installer pauses for 20 seconds if free space is < 5000000000 bytes. If `cancel` is pressed or timeout is reached the installer will abort. If `OK` is pressed, then will the installation continue and make a try.  
 ![Space Dialogue](https://api.cloud.ipnett.se/dist/installer/img/spacecheck.png)
  
@@ -20,7 +20,7 @@ It is recommended to have at least **4 to 5 GB** of free space available for the
 To run in mode one, put the installer and the `dsm-nodename.zip` in the same directory and run as follows.
 
 **Example:**  
-`ipnett-baas.2.2.0.exe PASS=<password> (-passive | -silent)`
+`ipnett-baas.2.2.1.exe PASS=<password> (-passive | -silent)`
 
 The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
 
@@ -39,23 +39,25 @@ Mode two requires a few more parameters in order to create the node. `TOKEN` is 
 For updates when already running UPDATE=1 can be used. It is not possible to downgrade.
 To rerun the TBMR part only and because of TBMR license failures you can run with TBMRONLY=1.
 
-Put the ipnett-baas.2.2.0.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
+Put the ipnett-baas.2.2.1.exe in a directory where you have write permissions since it will write the `dsm-<nodename>.zip` file in the current directory.  
 
 **Example:**  
-`ipnett-baas.2.2.0.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> (-silent | -passive)`  
+`ipnett-baas.2.2.1.exe TOKEN=<secrettoken> FQDN=<uniquename> MAIL=<mailaddress> COST=<costcenter> (-silent | -passive)`  
 The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background.  
 
 `PLATFORM` is read from the system and cannot be specified.  
 
+**Noteworthy**  
+All possibly measures are taken to prevent reboot but runtime libraries can cause unpredictable results. To add extra safety measures an additional flag can be used, `-norestart`. 
+
 ###Updates
-The installation can be updated and completed with both new TSM and TBMR version if the installer is run with the UPDATE argument. `ipnett-baas.2.2.0.exe UPDATE=1`.
-Then the same nodename and configuration is kept and all components is updated if required. If only TBMR should be installed or updated it can be run with the TBMRONLY argument. `ipnett-baas.2.2.0.exe TBMRONLY=1`. This method can also be used to license TBMR if it is trail or unlicensed for some reason.
+The installation can be updated and completed with both new TSM and TBMR version if the installer is run with the UPDATE argument. `ipnett-baas.2.2.1.exe UPDATE=1`.
+Then the same nodename and configuration is kept and all components is updated if required. If only TBMR should be installed or updated it can be run with the TBMRONLY argument. `ipnett-baas.2.2.1.exe TBMRONLY=1`. This method can also be used to license TBMR if it is trail or unlicensed for some reason.
 
 ###Downloads  
-For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.0.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.0.exe).  
+For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.1.exe).  
 
-md5: 55ebb62a250269e9f5e7b1e6b324fe5c ipnett-baas.2.0.3.exe  
-md5: c449cc809611d1bcceb2c4c3369b8438 ipnett-baas.2.2.0.exe
+md5: 9d019492bdb3cb80e8a19a6f45933b00 ipnett-baas.2.2.1.exe
 
 Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`
 
@@ -108,7 +110,11 @@ A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist
 * 2.2.0
  * New TSM version, 7.1.6.0.
  * New TBMR version, 7.5.1.
- * Internal API call change.  
+ * Internal API call change.
+* 2.2.1
+ * New TSM x64 version, 7.1.6.2.
+ * Fixed a flag to prevent reboot.
+ 
   
 
 ###Pitfalls
