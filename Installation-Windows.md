@@ -166,7 +166,8 @@ Required files - (Right click and 'Save as...'):
 
 7. E.g invoke client: `dsmc`.  Then to do full incremental on entire system: `i` for incremental.
 
-8. Setup scheduling: _To be written_.
+8. Setup scheduling: Go to the portal, select Update on the node you are installing, choose a schedule and a retention period you want to have.
+   For API users, https://github.com/IPnett/cloud-BaaS/blob/master/API.md documents the various calls, including scheduling.
 
 ### Circumventing reboot during install
 
