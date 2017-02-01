@@ -1,5 +1,12 @@
 # FAQ
 
+## How do I get keys to generate my API token?
+
+* Login at the BaaS portal, https://portal.cloud.sunet.se/, goto "Backup" and then select "Keys" and press "Create key".
+This will get you the access-key and secret-key that can be used to create your access token.  
+![Keys](https://api.cloud.ipnett.se/dist/installer/img/accesskey-2.png)  
+
+
 ## Where can I fetch IBM TSM client software?
 
 - See our [TSM installation guide](Installation)
