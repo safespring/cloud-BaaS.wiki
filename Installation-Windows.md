@@ -36,11 +36,11 @@ The installer can be run in either manually, passive or silent mode. Passive sho
 ###Mode 2
 In order to use the fully automated install you must generate your secret token based on your access keys. The access token only needs to be generated once and on any machine with openssl or PowerShell. How to get your access-key and secret key can be read here, https://github.com/IPnett/cloud-BaaS/wiki/FAQ-and-Known-Issues.   
 
-Download and install openssl from here, http://slproweb.com/download/Win64OpenSSL-1_0_2a.exe
+Download and install openssl from here, https://slproweb.com/products/Win32OpenSSL.html
 and run  
-`echo <access-key_id>:<secret-key> | C:\OpenSSL-Win64\bin\openssl enc -base64 -e`  
+`echo <access-key>:<secret-key> | <\path\to\>openssl enc -base64 -e`  
 or run this in PowerShell,   
-`$b = [System.Text.Encoding]::UTF8.GetBytes("<access-key_id>:<secret-key>")`  
+`$b = [System.Text.Encoding]::UTF8.GetBytes("<access-key>:<secret-key>")`  
 `[System.Convert]::ToBase64String($b)`
 
 Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that is read and `COST` is the node costcenter.  
