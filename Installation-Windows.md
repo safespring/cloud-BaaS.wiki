@@ -12,6 +12,15 @@ To see options and rules to run simply run `"ipnett-baas.2.2.1.exe -help"`. All 
 
 **The installation process may take up to 25 minutes to complete. Especially "TBMR Installation" may take quite a long time.**  
 
+###Download  
+For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.1.exe).  
+
+md5: 9d019492bdb3cb80e8a19a6f45933b00 ipnett-baas.2.2.1.exe
+
+Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`
+
+A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).  
+
 ##Space requirements  
 It is recommended to have at least **4 to 5 GB** of free space available for these services. Space is depening on TBMR driver collection and may vary between different hardware/platforms. The installer pauses for 20 seconds if free space is < 5000000000 bytes. If `cancel` is pressed or timeout is reached the installer will abort. If `OK` is pressed, then will the installation continue and make a try.  
 ![Space Dialogue](https://api.cloud.ipnett.se/dist/installer/img/spacecheck.png)
@@ -25,13 +34,13 @@ To run in mode one, put the installer and the `dsm-nodename.zip` in the same dir
 The installer can be run in either manually, passive or silent mode. Passive shows the GUI and progress and silent runs without output in background. `PASS` is the node's current password.
 
 ###Mode 2
-In order to use the fully automated install you must generate your secret token based on your access keys. The access token only needs to be generated once and on any machine with openssl or PowerShell.  
+In order to use the fully automated install you must generate your secret token based on your access keys. The access token only needs to be generated once and on any machine with openssl or PowerShell. How to get your access-key and secret key can be read here, https://github.com/IPnett/cloud-BaaS/wiki/FAQ-and-Known-Issues.   
 
 Download and install openssl from here, http://slproweb.com/download/Win64OpenSSL-1_0_2a.exe
 and run  
-`echo $access_key_id:$secret_access_key | C:\OpenSSL-Win64\bin\openssl enc -base64 -e`  
+`echo <access-key_id>:<secret-key> | C:\OpenSSL-Win64\bin\openssl enc -base64 -e`  
 or run this in PowerShell,   
-`$b = [System.Text.Encoding]::UTF8.GetBytes("$access_key_id:$secret_access_key")`  
+`$b = [System.Text.Encoding]::UTF8.GetBytes("<access-key_id>:<secret-key>")`  
 `[System.Convert]::ToBase64String($b)`
 
 Mode two requires a few more parameters in order to create the node. `TOKEN` is the credential for the API, `FQDN` is a unique name for the node within your organisation, `MAIL` to a mailbox that is read and `COST` is the node costcenter.  
@@ -53,15 +62,6 @@ All possibly measures are taken to prevent reboot but runtime libraries can caus
 ###Updates
 The installation can be updated and completed with both new TSM and TBMR version if the installer is run with the UPDATE argument. `ipnett-baas.2.2.1.exe UPDATE=1`.
 Then the same nodename and configuration is kept and all components is updated if required. If only TBMR should be installed or updated it can be run with the TBMRONLY argument. `ipnett-baas.2.2.1.exe TBMRONLY=1`. This method can also be used to license TBMR if it is trail or unlicensed for some reason.
-
-###Downloads  
-For all Windows flavors and versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.1.exe).  
-
-md5: 9d019492bdb3cb80e8a19a6f45933b00 ipnett-baas.2.2.1.exe
-
-Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`
-
-A demo of the autoinstaller can be found [here](https://api.cloud.ipnett.se/dist/media/IPnett-BaaS-Installation.avi).  
 
 ###Revision history
 * 1.0 Initial version for Windows 8, 8.1 and 2012.
