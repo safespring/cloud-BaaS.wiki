@@ -15,3 +15,8 @@ Download TSM client software from the following repos. IPnett mirrors the softwa
 - [Windows](Installation-Windows)
 - [Redhat Linux](Installation-RHEL)
 - [Debian/Ubuntu 64-bit](Installation-Debian-or-Ubuntu)
+
+## Links to IBMs client installation guides
+
+- [Windows](https://www.ibm.com/support/knowledgecenter/SSGSG7_7.1.3/client/b_ba_guide_win.pdf)
+- [Linux/Unix](https://www.ibm.com/support/knowledgecenter/SSGSG7_7.1.3/client/b_ba_guide_unx_lnx.pdf)
