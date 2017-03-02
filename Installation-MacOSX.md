@@ -1,7 +1,6 @@
-First of all, get the latest released TSM bundle (comes in .DMG format), since recent MaxOSX requires a recent TSM to work,
-this folder holds 7.1.4.x which at the moment of this writing works with OSX 10.11.x:
+First of all, get the latest released TSM bundle (comes in .DMG format), since recent MaxOSX requires a recent TSM to work, this folder holds 7.1.6.x.:
 
-[Mac TSM client 7.1.4.x](https://www3.software.ibm.com/storage/tivoli-storage-management/maintenance/client/v7r1/Mac/v714/)
+[Mac TSM client 7.1.6.3](https://www3.software.ibm.com/storage/tivoli-storage-management/patches/client/v7r1/Mac/v716/7.1.6.3-TIV-TSMBAC-Mac.dmg)
 
 Install it as usual on Mac by attaching the DMG as a disk and then click on the installer icon.
 
