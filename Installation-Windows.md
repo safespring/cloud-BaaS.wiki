@@ -17,7 +17,7 @@ For Windows 8.1, 10, 2012 and 2016 please use this installer, [https://api.cloud
 
 For older Windows versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/safespring-baas.2.2.1.exe](https://api.cloud.ipnett.se/dist/installer/safespring-baas.2.2.1.exe). 
 
-md5: 8818581d1b8a14a055e5d3aa9f013d1f safespring-baas.2.3.1.exe
+md5: 8818581d1b8a14a055e5d3aa9f013d1f safespring-baas.2.3.1.exe  
 md5: 9d019492bdb3cb80e8a19a6f45933b00 ipnett-baas.2.2.1.exe
 
 Latest URL is `https://api.cloud.ipnett.se/dist/installer/latest-win`
