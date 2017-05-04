@@ -15,7 +15,7 @@ To see options and rules to run simply run `"safespring-baas.2.3.2.exe -help"`. 
 ### Download  
 For Windows 8.1, 10, 2012 and 2016 please use this installer, [https://api.cloud.ipnett.se/dist/installer/safespring-baas.2.3.2.exe](https://api.cloud.ipnett.se/dist/installer/safespring-baas.2.3.2.exe). 
 
-For older Windows versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/safespring-baas.2.2.1.exe](https://api.cloud.ipnett.se/dist/installer/safespring-baas.2.2.1.exe). 
+For older Windows versions please use this installer, [https://api.cloud.ipnett.se/dist/installer/safespring-baas.2.2.1.exe](https://api.cloud.ipnett.se/dist/installer/ipnett-baas.2.2.1.exe). 
 
 md5: 54faba7ca0b6c7486d356b312389ee15 safespring-baas.2.3.2.exe  
 md5: 9d019492bdb3cb80e8a19a6f45933b00 ipnett-baas.2.2.1.exe
