@@ -1,3 +1,7 @@
+## THIS WIKI IS NO LONGER UPDATED
+
+## MOVED TO https://docs.safespring.com/backup/install/windows/
+
 # Auto installation
 
 This installer installs the TSM BA Client and services and the TBMR client and licenses. It detects 32-bit or 64-bit platforms and contains both versions. Administative priviledges is required for all installations.  
